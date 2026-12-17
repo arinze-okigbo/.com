@@ -445,17 +445,15 @@
 /* Visible by default so content shows without JavaScript or if hydration
    fails. The hidden pre-reveal state only applies once JS has initialized
    and added .min-js (see Home.tsx). */
+/* Transform-only reveal: content is never transparent, so it stays
+   readable and contrast-auditable before it scrolls into view. */
 .min-reveal {
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+  transition: transform 0.7s ease;
 }
 .min-js .min-reveal:not(.is-in) {
-  opacity: 0;
   transform: translateY(24px);
 }
 .min-reveal.is-in {
-  opacity: 1;
   transform: none;
 }
 @media (max-width: 720px) {
@@ -476,7 +474,6 @@
 @media (prefers-reduced-motion: reduce) {
   .min-reveal,
   .min-js .min-reveal:not(.is-in) {
-    opacity: 1;
     transform: none;
     transition: none;
   }
