@@ -1,7 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const sections =
-  "main .hero ~ .section, main .hero ~ .about-teaser, main .hero ~ .lab-teaser, main .hero ~ .contact-banner";
+const sections = "main .min-section";
 
 test("offscreen rendering preserves find, focus, section geometry, anchors and print", async ({
   page,
@@ -9,20 +8,20 @@ test("offscreen rendering preserves find, focus, section geometry, anchors and p
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "networkidle" });
   const contained = page.locator(sections);
-  await expect(contained).toHaveCount(5);
+  await expect(contained).toHaveCount(6);
   expect(await contained.first().evaluate((node) => getComputedStyle(node).contentVisibility)).toBe(
     "auto",
   );
   // Browser find-in-page and focus must activate content without application code.
   expect(
     await page.evaluate(() =>
-      (window as unknown as { find: (text: string) => boolean }).find("Thoughtful people"),
+      (window as unknown as { find: (text: string) => boolean }).find("Everyone commits"),
     ),
   ).toBe(true);
   expect(await page.evaluate(() => window.getSelection()?.toString())).toContain(
-    "Thoughtful people",
+    "Everyone commits",
   );
-  const about = page.locator(".about-teaser a");
+  const about = page.locator('.hero-actions a[href="/about"]');
   await about.focus();
   await expect(about).toBeFocused();
   await expect(about).toBeInViewport();

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Home from "@/components/minimal/Home";
 import "@/components/minimal/minimal.css";
 
@@ -14,14 +15,12 @@ export const metadata: Metadata = {
     title: "Arinze Okigbo: AI, Cybersecurity, Entrepreneurship",
     description:
       "Co-founder and CEO of Splita. Security engineering at Cyera. Computer science at NYU, Class of 2028.",
-    images: [{ url: "/portrait.webp", width: 800, height: 800, alt: "Portrait of Arinze Okigbo" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Arinze Okigbo: AI, Cybersecurity, Entrepreneurship",
     description:
       "Co-founder and CEO of Splita. Security engineering at Cyera. Computer science at NYU, Class of 2028.",
-    images: ["/portrait.webp"],
   },
 };
 
@@ -77,10 +76,12 @@ const jsonLd = {
   ],
 };
 
-export default function Page() {
+export default async function Page() {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <>
       <script
+        nonce={nonce}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />

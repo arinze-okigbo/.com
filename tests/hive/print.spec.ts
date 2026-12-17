@@ -10,7 +10,7 @@ test("printed homepage preserves readable content and contact destinations", asy
   await page.emulateMedia({ media: "print", reducedMotion: "reduce" });
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator("header")).toBeHidden();
-  await expect(page.locator('a[href="mailto:arinze@splita.co"]')).toBeVisible();
+  await expect(page.locator('a[href="mailto:arinze@splita.co"]').first()).toBeVisible();
   const audit = await new AxeBuilder({ page }).withTags(["wcag2aa"]).analyze();
   expect(
     audit.violations.map((item) => ({

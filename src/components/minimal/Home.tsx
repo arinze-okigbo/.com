@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { IntentLink } from "@/components/hive/IntentLink";
 
 const STATUSES = [
   "Splita: raising pre-seed",
@@ -108,6 +108,40 @@ export default function Home() {
   const [paid, setPaid] = useState(false);
   const now = useNow();
   const rootRef = useRef<HTMLDivElement>(null);
+  const portraitRef = useRef<HTMLDivElement>(null);
+
+  const resetPortrait = () => {
+    const node = portraitRef.current;
+    if (!node) return;
+    node.removeAttribute("data-portrait-active");
+    node.style.removeProperty("--portrait-x");
+    node.style.removeProperty("--portrait-y");
+  };
+  const onPortraitMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const node = portraitRef.current;
+    if (!node || event.pointerType !== "mouse") return;
+    if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bounds = node.getBoundingClientRect();
+    node.setAttribute("data-portrait-active", "true");
+    node.style.setProperty(
+      "--portrait-x",
+      String(Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2))),
+    );
+    node.style.setProperty(
+      "--portrait-y",
+      String(Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2))),
+    );
+  };
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => {
+      if (query.matches) resetPortrait();
+    };
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     if (
@@ -164,14 +198,22 @@ export default function Home() {
           {now ? `${now} · ` : ""}
           {STATUSES[status]}
         </p>
-        <Image
-          className="min-portrait"
-          src="/portrait.webp"
-          alt="Portrait of Arinze Okigbo"
-          width={112}
-          height={112}
-          priority
-        />
+        <div
+          className="min-portrait-frame"
+          data-portrait-frame
+          ref={portraitRef}
+          onPointerMove={onPortraitMove}
+          onPointerLeave={resetPortrait}
+        >
+          <Image
+            className="min-portrait"
+            src="/portrait.webp"
+            alt="Portrait of Arinze Okigbo"
+            width={160}
+            height={160}
+            priority
+          />
+        </div>
         <h1 className="min-name">
           <span>ARINZE</span>
           <span className="min-name-outline">
@@ -182,6 +224,14 @@ export default function Home() {
           I work on AI, cybersecurity, and entrepreneurship. Control before capability. Commit
           before anyone pays.
         </p>
+        <div className="hero-actions">
+          <IntentLink href="/projects" className="min-action-primary">
+            Explore my work ↗
+          </IntentLink>
+          <IntentLink href="/about" className="min-action">
+            A bit about me ↗
+          </IntentLink>
+        </div>
         <div className="min-cells">
           <div>
             <strong>Splita</strong>
@@ -311,7 +361,7 @@ export default function Home() {
                 {w.href.startsWith("http") ? (
                   <a href={w.href}>{w.link} ↗</a>
                 ) : (
-                  <Link href={w.href}>{w.link} ↗</Link>
+                  <IntentLink href={w.href}>{w.link} ↗</IntentLink>
                 )}
               </span>
             </li>
@@ -334,7 +384,7 @@ export default function Home() {
         </a>
         <p className="min-note">
           Topics: AI agents and control, cybersecurity and digital identity, building companies.{" "}
-          <Link href="/writing">All writing ↗</Link>
+          <IntentLink href="/writing">All writing ↗</IntentLink>
         </p>
       </section>
 
@@ -352,7 +402,7 @@ export default function Home() {
             The throughline is systems people have to trust: identity, payments, and now AI agents.
           </p>
         </div>
-        <div className="min-route" aria-label="Nigeria to New York City">
+        <div className="min-route" role="img" aria-label="Nigeria to New York City">
           <span className="min-ring" aria-hidden="true" />
           <span className="min-route-line" aria-hidden="true" />
           <span className="min-ring is-filled" aria-hidden="true" />
@@ -362,7 +412,7 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="min-section min-reveal min-contact" aria-label="Contact">
+      <section className="min-section min-reveal min-contact" id="contact" aria-label="Contact">
         <p className="min-label">
           <span className="min-dot is-filled" aria-hidden="true" /> 06 / Contact
         </p>
@@ -372,7 +422,8 @@ export default function Home() {
           <a href="https://github.com/arinze-okigbo">GitHub ↗</a>
           <a href="https://arinzeokigbo.substack.com">Substack ↗</a>
           <a href="https://www.instagram.com/arinze.okigbo">Instagram ↗</a>
-          <Link href="/contact">Contact ↗</Link>
+          <a href="mailto:arinze@splita.co">arinze@splita.co</a>
+          <IntentLink href="/contact">Contact ↗</IntentLink>
         </p>
         <p className="min-colophon">
           Hand-built. No analytics, no cookies. Hollow means pending, filled green means committed.
