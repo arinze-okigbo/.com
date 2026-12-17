@@ -1,94 +1,25 @@
-import { Icon } from "@/components/hive/Icon";
-import Link from "next/link";
-import { Label, PageIntro, Source, pageMeta } from "@/components/hive/Primitives";
-import { AnimatedCounter, SplitText } from "@/components/hive/Motion";
-import { NYClock } from "@/components/hive/Interactions";
-import { getHiveContent } from "@/lib/hive/feeds";
-import { profile } from "@/content/hive";
-export const metadata = pageMeta(
-  "Now",
-  "The latest public work, writing, and repository activity from Arinze Okigbo.",
-  "/now",
-);
-export default async function Now() {
-  const { github, substack } = await getHiveContent();
-  const post = substack.items[0];
-  return (
-    <>
-      <PageIntro
-        label="A SMALL WINDOW INTO THE PRESENT"
-        title="In motion."
-        description="The current threads: building products, studying systems, and following the questions that open up along the way."
-      />
-      <section className="shell" style={{ paddingBottom: 112 }}>
-        <div className="now-grid">
-          <article className="now-card">
-            <Label>THE THROUGHLINE</Label>
-            <SplitText as="h2" text="Payments. Identity. Security." by="word" />
-            <p>{profile.description}</p>
-            <Link className="text-link" href="/work">
-              Explore the work <Icon name="arrow-up-right" />
-            </Link>
-          </article>
-          <article className="now-card">
-            <Label>THE CLOCK</Label>
-            <SplitText as="h2" text="New York." by="word" />
-            <p>
-              <NYClock />
-            </p>
-            <p style={{ marginTop: 16 }}>{profile.education}</p>
-            <Source href={profile.educationSource} />
-          </article>
+import type { Metadata } from "next";
+import { MinPage, MinSection } from "@/components/minimal/Page";
 
-          {post && (
-            <article className="now-card">
-              <Label>LATEST WRITING</Label>
-              <SplitText as="h2" text={post.title} by="word" />
-              <p>{post.subtitle}</p>
-              <Link className="text-link" href={`/writing/${post.slug}`}>
-                Read the article <Icon name="arrow-up-right" />
-              </Link>
-            </article>
-          )}
-        </div>
-        <section className="section">
-          <Label>PUBLIC GITHUB ACTIVITY</Label>
-          <h2 style={{ fontSize: "var(--type-6)", margin: "24px 0" }}>A record of making.</h2>
-          <p className="repo-count">
-            <AnimatedCounter value={github.repos.length} /> public repositories in this snapshot.
-          </p>
-          <div
-            className="contribution-wrap"
-            role="region"
-            aria-label="Scrollable GitHub contribution calendar"
-            tabIndex={0}
-          >
-            <div
-              className="contribution-grid"
-              role="img"
-              aria-label="GitHub contribution activity over the last year, from the public GitHub contribution calendar."
-            >
-              {github.contributions.map((day) => (
-                <span
-                  key={day.date}
-                  data-level={day.level}
-                  title={`${day.date}: ${day.count === null ? "activity level " + day.level : day.count + " contributions"}`}
-                />
-              ))}
-            </div>
-          </div>
-          <Source href="https://github.com/arinze-okigbo" label="View the live GitHub profile" />
-          <p className="eyebrow">
-            SOURCE SNAPSHOT ·{" "}
-            {new Date(github.fetchedAt).toLocaleDateString("en-US", {
-              month: "long",
-              day: "numeric",
-              year: "numeric",
-              timeZone: "UTC",
-            })}
-          </p>
-        </section>
-      </section>
-    </>
+export const metadata: Metadata = {
+  title: "Now",
+  description: "What Arinze Okigbo is doing now: Splita, Cyera security engineering, NYU computer science.",
+  alternates: { canonical: "https://arinzeokigbo.com/now" },
+  openGraph: { title: "Now | Arinze Okigbo", images: ["/api/og?title=Now"] },
+  twitter: { card: "summary_large_image", images: ["/api/og?title=Now"] },
+};
+
+export default function NowPage() {
+  return (
+    <MinPage label="Now / December 2026" title="Now." intro="Building Splita, security engineering at Cyera, studying computer science at NYU.">
+      <MinSection label="01 / Current">
+        <ul className="min-rows">
+          <li><span className="min-year">Splita</span><span><strong>Co-founder and CEO</strong><p>Commit-first group payments. Raising pre-seed.</p><a href="https://splita.co">splita.co ↗</a></span></li>
+          <li><span className="min-year">Cyera</span><span><strong>GRC and Security Engineering Intern</strong><p>Office of the CISO. Agentic security, vendor risk, and identity.</p></span></li>
+          <li><span className="min-year">NYU</span><span><strong>Computer Science, Class of 2028</strong><p>New York City.</p></span></li>
+          <li><span className="min-year">Writing</span><span><strong>AI agents and control</strong><p>How do you stop an AI agent you built yourself?</p><a href="https://arinzeokigbo.substack.com/p/how-do-you-stop-an-ai-agent-you-built">Read on Substack ↗</a></span></li>
+        </ul>
+      </MinSection>
+    </MinPage>
   );
 }

@@ -1,119 +1,84 @@
-import { Icon } from "@/components/hive/Icon";
-import { SplitText } from "@/components/hive/Motion";
+import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
-import Link from "next/link";
 import Image from "next/image";
-import {
-  getProjectMedia,
-  hasProjectMedia,
-  ProjectMedia,
-  ProjectRuntimeNote,
-} from "@/components/hive/ProjectMedia";
-import { SharedElement } from "@/components/hive/Interactions";
+import { IntentLink } from "@/components/hive/IntentLink";
+import { MinPage, MinSection } from "@/components/minimal/Page";
 import { projects } from "@/content/editorial";
-import {
-  PageIntro,
-  ProjectArt,
-  Source,
-  pageMeta,
-  ContactBanner,
-} from "@/components/hive/Primitives";
+
 type Props = { params: Promise<{ slug: string }> };
+
+const EXTRA: Record<string, { href: string; label: string }> = {
+  "nyc-live": { href: "https://live.arinzeokigbo.com", label: "Live dashboard" },
+  splita: { href: "https://splita.co", label: "splita.co" },
+};
+
+const IMAGES: Record<string, { src: string; alt: string }> = {
+  splita: { src: "/brand/splita-supplied.jpg", alt: "Splita" },
+  skyview: { src: "/project-media/skyview-globe.jpg", alt: "SkyView globe" },
+  "nyc-live": { src: "/projects/nyc-live/local-dashboard.jpg", alt: "nyc-live dashboard" },
+  "campus-bookshelf": { src: "/project-media/campus-bookshelf.png", alt: "Campus Bookshelf" },
+  "homework-chatbot": { src: "/projects/homework-chatbot/repository.png", alt: "Homework Chatbot repository" },
+  "browser-authentication": { src: "/brand/queralt.png", alt: "Queralt" },
+};
+
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
-export async function generateMetadata({ params }: Props) {
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (slug === "astra-hive") permanentRedirect("/lab");
-  const p = projects.find((p) => p.slug === slug);
-  return p ? pageMeta(p.name, p.description, `/projects/${slug}`) : { title: "Project not found" };
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) return { title: "Project not found" };
+  return {
+    title: project.name,
+    description: project.description,
+    openGraph: { images: [`/api/og?title=${encodeURIComponent(project?.name ?? slug)}`] }, alternates: { canonical: `https://arinzeokigbo.com/projects/${slug}` },
+  };
 }
-export default async function ProjectDetail({ params }: Props) {
+
+export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   if (slug === "astra-hive") permanentRedirect("/lab");
-  const p = projects.find((p) => p.slug === slug);
-  if (!p) notFound();
-  const screenshots = getProjectMedia(slug).images.slice(1);
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) notFound();
+  const extra = EXTRA[slug];
+  const previous = slug === "browser-authentication";
   return (
-    <>
-      <PageIntro label={p.eyebrow} title={p.name} description={p.description}>
-        <div className="tag-list">
-          {p.stack.map((t) => (
-            <span className="tag" key={t}>
-              {t}
-            </span>
-          ))}
-        </div>
-        <a className="button button-primary" href={p.url} target="_blank" rel="noreferrer">
-          {p.url.includes("github") ? "View source" : "Visit project"}{" "}
-          <span>
-            <Icon name="arrow-up-right" />
-          </span>
-        </a>
-      </PageIntro>
-      <div className="shell project-detail-hero">
-        <SharedElement name={`project-${p.slug}`}>
-          {hasProjectMedia(slug) ? (
-            <ProjectMedia slug={slug} detail />
-          ) : (
-            <ProjectArt kind={p.visual} large />
-          )}
-        </SharedElement>
-        <ProjectRuntimeNote slug={slug} />
-      </div>
-      <div className="shell">
-        <section className="project-details">
-          <SplitText as="h2" text="01 / The problem" by="word" />
-          <p>{p.problem}</p>
-        </section>
-        <section className="project-details">
-          <SplitText as="h2" text="02 / The build" by="word" />
-          <div>
-            <p>{p.build}</p>
-            <Source href={p.url} label="Learn More" />
-          </div>
-        </section>
-        <section className="project-details">
-          <SplitText as="h2" text="03 / The takeaway" by="word" />
-          <p>{p.lesson}</p>
-        </section>
-        {screenshots.length > 0 && (
-          <section className="project-gallery" aria-labelledby="project-screenshots-heading">
-            <SplitText as="h2" text="The interface, on record." by="word" />
-            <span id="project-screenshots-heading" className="sr-only">
-              Public repository screenshots
-            </span>
-            {screenshots.map(
-              (item) =>
-                item.localPath && (
-                  <figure key={item.localPath} style={{ maxWidth: item.width }}>
-                    <Image
-                      src={item.localPath}
-                      alt={item.factualAlt}
-                      width={item.width}
-                      height={item.height}
-                      loading="lazy"
-                      fetchPriority="low"
-                      sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1440px) calc(100vw - 112px), 1328px"
-                    />
-                    <figcaption>
-                      <p>{item.suggestedCaption}</p>
-                      <Source href={item.source} label="Screenshot source" />
-                    </figcaption>
-                  </figure>
-                ),
-            )}
-            <p className="gallery-note">
-              Repository images document the pictured interface; they do not establish current live
-              data availability.
+    <MinPage
+      label={previous ? "Project / Previous research" : "Project"}
+      title={`${project.name}.`}
+      intro={project.description}
+    >
+      {IMAGES[slug] ? (
+        <MinSection label="01 / Evidence">
+          <figure className="min-figure">
+            <Image src={IMAGES[slug].src} alt={IMAGES[slug].alt} width={960} height={600} />
+            <figcaption>{project.name}: {project.description}</figcaption>
+          </figure>
+          <p className="min-links"><a href={IMAGES[slug].src}>View full-size image</a></p>
+        </MinSection>
+      ) : null}
+      <MinSection label="01 / Problem">
+        <div className="min-prose"><p>{project.problem}</p></div>
+      </MinSection>
+      <MinSection label="02 / Build">
+        <div className="min-prose"><p>{project.build}</p><p>{project.lesson}</p></div>
+        <p className="min-note">{project.stack.join(" · ")}</p>
+        <p className="min-links">
+          {extra ? <a href={extra.href}>{extra.label} ↗</a> : null}
+          <a href={project.url}>Learn More</a>
+          <IntentLink href="/projects">All projects ↗</IntentLink>
+        </p>
+        {slug === "scanner" ? (
+          <div role="region" aria-label="Actual scanner output" className="min-prose">
+            <p>Scanner input and output, as committed.</p>
+            <p className="min-links">
+              <a href="/projects/scanner/input.pm">View input</a>
+              <a href="/projects/scanner/run.txt">Full output</a>
             </p>
-          </section>
-        )}
-        <Link href="/projects" className="text-link" style={{ marginBottom: 80 }}>
-          <Icon name="arrow-left" /> Back to all projects
-        </Link>
-      </div>
-      <ContactBanner />
-    </>
+          </div>
+        ) : null}
+      </MinSection>
+    </MinPage>
   );
 }

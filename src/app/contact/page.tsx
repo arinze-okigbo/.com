@@ -1,46 +1,30 @@
-import { Icon } from "@/components/hive/Icon";
-import { PageIntro, pageMeta } from "@/components/hive/Primitives";
-import { CopyButton, ContactComposer } from "@/components/hive/Interactions";
-import { contactEmail } from "@/content/contact";
-import { profile } from "@/content/hive";
-export const metadata = pageMeta(
-  "Contact",
-  "Get in touch with Arinze Okigbo. Email, LinkedIn, GitHub, and writing.",
-  "/contact",
-);
-export default function Contact() {
+import type { Metadata } from "next";
+import { ContactComposer } from "@/components/hive/Interactions";
+import { MinPage, MinSection } from "@/components/minimal/Page";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Contact Arinze Okigbo: Splita, Cyera, NYU. Email, LinkedIn, GitHub, Substack.",
+  alternates: { canonical: "https://arinzeokigbo.com/contact" },
+  openGraph: { title: "Contact | Arinze Okigbo", images: ["/api/og?title=Contact"] },
+  twitter: { card: "summary_large_image", images: ["/api/og?title=Contact"] },
+};
+
+export default function ContactPage() {
   return (
-    <div className="contact-page">
-      <PageIntro
-        label="A GOOD PLACE TO START"
-        title="Say something."
-        description="A project, a question, an idea that won’t leave you alone. My inbox is the simplest way to reach me."
-      />
-      <section className="shell">
-        <a className="contact-email" href={`mailto:${contactEmail}`}>
-          {contactEmail}
-          <span>
-            <Icon name="arrow-up-right" />
-          </span>
-        </a>
-        <div className="contact-controls">
-          <CopyButton value={contactEmail} />
-          <p>Or select the address and take it with you.</p>
-        </div>
-        <ContactComposer email={contactEmail} />
-        <div className="contact-links">
-          {profile.links
-            .filter((l) => l.label !== "Email")
-            .map((l) => (
-              <a key={l.label} href={l.url} target="_blank" rel="noreferrer">
-                {l.label}
-                <span>
-                  <Icon name="arrow-up-right" />
-                </span>
-              </a>
-            ))}
-        </div>
-      </section>
-    </div>
+    <MinPage label="Contact" title="Contact." intro="Build something worth committing to.">
+      <MinSection label="01 / Reach me">
+        <ul className="min-rows">
+          <li><span className="min-year">Email</span><span><strong>arinze@splita.co</strong><p>Best for Splita and work.</p><a className="contact-email" href="mailto:arinze@splita.co">arinze@splita.co</a></span></li>
+          <li><span className="min-year">LinkedIn</span><span><strong>arinzeokigbo</strong><p>Professional updates.</p><a href="https://www.linkedin.com/in/arinzeokigbo" aria-label="LinkedIn">LinkedIn ↗</a></span></li>
+          <li><span className="min-year">GitHub</span><span><strong>arinze-okigbo</strong><p>Code, including nyc-live.</p><a href="https://github.com/arinze-okigbo" aria-label="GitHub">GitHub ↗</a></span></li>
+          <li><span className="min-year">Substack</span><span><strong>Arinze Okigbo</strong><p>AI agents, cybersecurity, building companies.</p><a href="https://arinzeokigbo.substack.com" aria-label="Substack">Substack ↗</a></span></li>
+        <li><span className="min-year">Splita</span><span><strong>splita.co</strong><p>Commit-first group payments.</p><a href="https://splita.co" aria-label="Splita">Splita ↗</a></span></li>
+        </ul>
+      </MinSection>
+      <MinSection label="02 / Write">
+        <ContactComposer />
+      </MinSection>
+    </MinPage>
   );
 }

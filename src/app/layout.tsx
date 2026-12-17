@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { Geist, Instrument_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
+import "@/components/minimal/minimal.css";
 import { Header } from "@/components/hive/Header";
 import { Footer } from "@/components/hive/Footer";
 import { PageTransition } from "@/components/hive/Interactions";

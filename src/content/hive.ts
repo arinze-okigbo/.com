@@ -17,7 +17,7 @@ export const profile = {
   education: "Computer Science at NYU, Class of 2028. Previously Trinity College.",
   educationSource: sources.nyu,
   description:
-    "Founder building group payments at Splita, researching browser-native authentication at Queralt, and working in data security.",
+    "Co-founder and CEO of Splita, security engineering at Cyera, computer science at NYU. Previously browser-native authentication research at Queralt Inc.",
   descriptionSources: [sources.background, sources.cyera],
   links: [
     { label: "Email", url: "mailto:arinze@splita.co" },

@@ -1,84 +1,33 @@
-import "@/components/hive/writing-archive.css";
-import { Icon } from "@/components/hive/Icon";
+import type { Metadata } from "next";
+import { WritingIndex } from "@/components/minimal/WritingIndex";
+import { MinPage, MinSection } from "@/components/minimal/Page";
 import { getPublishedPosts } from "@/content/writing/posts";
-import { pageMeta } from "@/components/hive/Primitives";
-import { WritingFeed } from "@/components/hive/WritingFeed";
 import { getHiveContent } from "@/lib/hive/feeds";
-export const metadata = pageMeta(
-  "Writing",
-  "Essays on digital identity, conditional anonymity, and security, plus public notes from Arinze Okigbo.",
-  "/writing",
-);
-export default async function Writing() {
-  const { substack, linkedin } = await getHiveContent();
+
+export const metadata: Metadata = {
+  title: "Writing",
+  description: "Writing by Arinze Okigbo on AI agents and control, cybersecurity and digital identity, and building companies.",
+  alternates: { canonical: "https://arinzeokigbo.com/writing" },
+  openGraph: { title: "Writing | Arinze Okigbo", images: ["/api/og?title=Writing"] },
+  twitter: { card: "summary_large_image", images: ["/api/og?title=Writing"] },
+};
+
+export default async function WritingPage() {
+  const { substack } = await getHiveContent();
   const articles = [
-    ...substack.items,
+    ...substack.items.map((p) => ({ slug: p.slug, title: p.title, subtitle: p.subtitle, date: p.date })),
     ...getPublishedPosts()
       .filter((post) => !substack.items.some((remote) => remote.slug === post.slug))
-      .map((post) => ({
-        slug: post.slug,
-        title: post.frontmatter.title,
-        subtitle: post.frontmatter.description,
-        date: post.frontmatter.date,
-        readingMinutes: Math.max(1, Math.ceil(post.body.split(/\s+/).length / 220)),
-        tags: [] as string[],
-        cover: null,
-      })),
+      .map((post) => ({ slug: post.slug, title: post.frontmatter.title, subtitle: post.frontmatter.description, date: post.frontmatter.date })),
   ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   return (
-    <>
-      <header className="shell writing-masthead">
-        <div>
-          <span className="eyebrow">ESSAYS &amp; NOTES</span>
-          <h1>Writing.</h1>
-        </div>
-        <div className="writing-masthead-description">
-          <p>
-            Ideas on identity, security, and the technology we choose to build. Notes from the work
-            along the way.
-          </p>
-          <div className="archive-counts">
-            {articles.length} essays · {linkedin.items.length} public LinkedIn posts
-          </div>
-        </div>
-      </header>
-      <section className="shell" style={{ paddingBottom: 112 }}>
-        <WritingFeed
-          articles={articles.map(
-            ({ slug, title, subtitle, date, readingMinutes, tags, cover }) => ({
-              slug,
-              title,
-              subtitle,
-              date,
-              readingMinutes,
-              tags,
-              cover,
-            }),
-          )}
-          posts={linkedin.items}
-        />
-        <p className="archive-scope">
-          The essays collected here include full text from my{" "}
-          <a href="https://arinzeokigbo.substack.com/archive" target="_blank" rel="noreferrer">
-            public Substack archive
-          </a>
-          . LinkedIn is a collection of publicly accessible posts, with links to the originals; it
-          is not a complete account history. Dates on essays reflect their Substack publication.
+    <MinPage label="Writing" title="Writing." intro="AI agents and control, cybersecurity and digital identity, building companies.">
+      <MinSection label="01 / Essays">
+        <WritingIndex articles={articles} />
+        <p className="min-note">
+          Also on <a href="https://arinzeokigbo.substack.com">Substack ↗</a> and <a href="/feed.xml">RSS ↗</a>.
         </p>
-        <div className="writing-sources">
-          <a
-            href="https://arinzeokigbo.substack.com"
-            className="text-link"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Subscribe on Substack <Icon name="arrow-up-right" />
-          </a>
-          <a href="/feed.xml" className="text-link">
-            Follow via RSS <Icon name="arrow-up-right" />
-          </a>
-        </div>
-      </section>
-    </>
+      </MinSection>
+    </MinPage>
   );
 }
