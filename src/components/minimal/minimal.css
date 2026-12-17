@@ -154,7 +154,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--muted);
   margin: 0;
 }
 .min-section {
@@ -345,7 +345,7 @@
 .min-year {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--dim);
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding-top: 0.35rem;
@@ -429,7 +429,7 @@
 .min-coords {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--dim);
+  color: var(--muted);
 }
 .min-links {
   display: flex;
@@ -438,7 +438,7 @@
   font-size: 1.1rem;
 }
 .min-colophon {
-  color: var(--dim);
+  color: var(--muted);
   font-size: 0.9rem;
   margin-top: 3rem;
 }
