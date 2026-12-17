@@ -24,13 +24,22 @@ const instrument = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL("https://arinzeokigbo.com"),
   other: { "hive:commit": process.env.VERCEL_GIT_COMMIT_SHA || "local" },
-  title: { default: "Arinze Okigbo — Founder. Engineer. Builder.", template: "%s — Arinze Okigbo" },
+  title: {
+    default: "Arinze Okigbo: AI, Cybersecurity, Entrepreneurship",
+    template: "%s | Arinze Okigbo",
+  },
   description:
-    "Founder and engineer working across browser-native authentication, group payments, and AI. Explore projects, research, and writing.",
+    "Arinze Okigbo works on AI, cybersecurity, and entrepreneurship. Co-founder and CEO of Splita, security engineering at Cyera, computer science at NYU, Class of 2028.",
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: { type: "website", siteName: "Arinze Okigbo", locale: "en_US" },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/favicon.ico" },
+  icons: {
+    icon: [
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 export const viewport: Viewport = {
   colorScheme: "dark light",

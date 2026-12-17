@@ -19,7 +19,7 @@ test("initial streamed content stays immediate and route changes still animate",
   // Server HTML must opt out before hydration, when streamed Suspense content
   // can arrive. Counting native API calls catches the expensive stream wrapper.
   expect(html).toContain('vt-update="none"');
-  await expect(page.locator(".writing-list .writing-row").first()).toBeVisible();
+  await expect(page.locator(".min-feature").first()).toBeVisible();
   const calls = () =>
     page.evaluate(
       () =>

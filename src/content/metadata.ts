@@ -13,17 +13,17 @@
  * `hive/research/portrait.json`.
  */
 
-const TITLE = "Arinze Okigbo — group payments and browser-native authentication";
+const TITLE = "Arinze Okigbo: AI, Cybersecurity, Entrepreneurship";
 
 const DESCRIPTION =
-  "Co-founder and CEO of Splita. Browser-native FIDO2 and PKI authentication R&D at Queralt Inc. Model-evaluation pipelines at Snorkel AI.";
+  "Arinze Okigbo works on AI, cybersecurity, and entrepreneurship. Co-founder and CEO of Splita, security engineering at Cyera, computer science at NYU, Class of 2028.";
 
 export const siteMetadata = {
   baseUrl: "https://arinzeokigbo.com",
   canonical: "https://arinzeokigbo.com",
   siteName: "Arinze Okigbo",
   title: TITLE,
-  titleTemplate: "%s — Arinze Okigbo",
+  titleTemplate: "%s | Arinze Okigbo",
   description: DESCRIPTION,
   openGraph: {
     type: "website",
@@ -35,7 +35,7 @@ export const siteMetadata = {
       url: "/opengraph-image",
       width: 1200,
       height: 630,
-      alt: "Arinze Okigbo — group payments at Splita, browser-native authentication at Queralt Inc.",
+      alt: "Arinze Okigbo: AI, cybersecurity, and entrepreneurship.",
       type: "image/png",
     },
   },
@@ -51,6 +51,6 @@ export const siteMetadata = {
 /** The three lines rendered into the generated OG image. `docs/05 §3.8`. */
 export const openGraphImageLines: readonly string[] = [
   "Arinze Okigbo",
-  "I build group-payment and browser-native authentication systems.",
-  "Splita · Queralt Inc. · Snorkel AI · NYU",
+  "I work on AI, cybersecurity, and entrepreneurship.",
+  "Splita · Cyera · NYU CS 2028",
 ];
