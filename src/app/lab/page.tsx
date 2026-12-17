@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IntentLink } from "@/components/hive/IntentLink";
 import { ProofLabMount } from "@/components/hive/ProofLabMount";
 import { MinPage, MinSection } from "@/components/minimal/Page";
+import { NYC_LIVE_LABEL, NYC_LIVE_URL } from "@/content/links";
 
 export const metadata: Metadata = {
   title: "Lab",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 const DEMOS = [
   ["Playable", "Commit before anyone pays", "Splita in ten seconds", "Four people commit, then payment releases. On the home page.", "/", "Run it"],
-  ["Live", "nyc-live", "NYC data for agents", "Cameras, subway, Citi Bike, 311, and weather with provenance on every answer.", "https://live.arinzeokigbo.com", "Live dashboard"],
+  ["Open source", "nyc-live", "NYC data for agents", "Cameras, subway, Citi Bike, 311, and weather with provenance on every answer.", NYC_LIVE_URL, NYC_LIVE_LABEL],
   ["Previous research", "Passkeys", "FIDO2 and WebAuthn", "Browser-native authentication research from Queralt Inc., a previous role.", "/projects/browser-authentication", "Read the project"],
 ] as const;
 

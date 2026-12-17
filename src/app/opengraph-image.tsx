@@ -1,7 +1,7 @@
 import { Icon } from "@/components/hive/Icon";
 import { ImageResponse } from "next/og";
 export const runtime = "edge";
-export const alt = "Arinze Okigbo — Founder. Engineer. Builder.";
+export const alt = "Arinze Okigbo: AI, cybersecurity, entrepreneurship. Splita, Cyera, NYU CS 2028.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default function Image() {
@@ -20,7 +20,7 @@ export default function Image() {
         }}
       >
         <div style={{ fontSize: 20, color: "#a1aaa2", display: "flex" }}>
-          FOUNDER · ENGINEER · EXPLORER
+          AI · CYBERSECURITY · ENTREPRENEURSHIP
         </div>
         <div
           style={{

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { IntentLink } from "@/components/hive/IntentLink";
+import { NYC_LIVE_LABEL, NYC_LIVE_URL } from "@/content/links";
 
 const STATUSES = [
   "Splita: raising pre-seed",
@@ -58,8 +59,8 @@ const WORK = [
     line: "An MCP server that gives agents live New York City data: cameras, subway, Citi Bike, 311, weather, with provenance on every answer.",
     img: "/projects/nyc-live/local-dashboard.jpg",
     alt: "nyc-live dashboard screenshot",
-    href: "https://live.arinzeokigbo.com",
-    link: "Live dashboard",
+    href: NYC_LIVE_URL,
+    link: NYC_LIVE_LABEL,
   },
   {
     year: "Previous role",
@@ -346,7 +347,6 @@ export default function Home() {
         <p className="min-label">
           <span className="min-dot is-filled" aria-hidden="true" /> 03 / Selected work
         </p>
-        <p className="min-note">Mini projects live under live.arinzeokigbo.com.</p>
         <ul className="min-work">
           {WORK.map((w) => (
             <li key={w.name}>

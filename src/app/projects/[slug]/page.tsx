@@ -4,11 +4,12 @@ import Image from "next/image";
 import { IntentLink } from "@/components/hive/IntentLink";
 import { MinPage, MinSection } from "@/components/minimal/Page";
 import { projects } from "@/content/editorial";
+import { NYC_LIVE_LABEL, NYC_LIVE_URL } from "@/content/links";
 
 type Props = { params: Promise<{ slug: string }> };
 
 const EXTRA: Record<string, { href: string; label: string }> = {
-  "nyc-live": { href: "https://live.arinzeokigbo.com", label: "Live dashboard" },
+  "nyc-live": { href: NYC_LIVE_URL, label: NYC_LIVE_LABEL },
   splita: { href: "https://splita.co", label: "splita.co" },
 };
 

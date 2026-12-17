@@ -20,7 +20,7 @@ const PROJECTS = [
 
 export default function ProjectsPage() {
   return (
-    <MinPage label="Projects" title="Projects." intro="Things I have built and run. Mini projects live under live.arinzeokigbo.com.">
+    <MinPage label="Projects" title="Projects." intro="Things I have built and run.">
       <MinSection label="01 / Selected">
         <ul className="min-work">
           {PROJECTS.map(([year, name, role, line, img, alt, href]) => (

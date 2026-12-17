@@ -27,7 +27,7 @@ export async function GET(request: Request) {
           }}
         >
           <span>ARINZE OKIGBO</span>
-          <span>FOUNDER · ENGINEER · BUILDER</span>
+          <span>AI · CYBERSECURITY · ENTREPRENEURSHIP</span>
         </div>
         <div
           style={{
