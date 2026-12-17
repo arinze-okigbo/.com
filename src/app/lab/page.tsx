@@ -1,77 +1,35 @@
-import { SplitText } from "@/components/hive/Motion";
-import { SpringLab, ProjectStack } from "@/components/hive/Experiments";
-import { CeremonyMount } from "@/components/ceremony/CeremonyMount";
-import { Label, PageIntro, pageMeta } from "@/components/hive/Primitives";
-import { projects } from "@/content/editorial";
-import { ProofLabMount } from "@/components/hive/ProofLabMount";
-export const metadata = pageMeta(
-  "Lab",
-  "Interactive experiments in authentication, digital signatures, and motion. Try the systems in your browser.",
-  "/lab",
-);
-export default function Lab() {
+import type { Metadata } from "next";
+import { IntentLink } from "@/components/hive/IntentLink";
+import { MinPage, MinSection } from "@/components/minimal/Page";
+
+export const metadata: Metadata = {
+  title: "Lab",
+  description: "Playable demos: commit-first payments, live NYC data for agents, and passkey authentication.",
+  alternates: { canonical: "https://arinzeokigbo.com/lab" },
+};
+
+const DEMOS = [
+  ["Playable", "Commit before anyone pays", "Splita in ten seconds", "Four people commit, then payment releases. On the home page.", "/", "Run it"],
+  ["Live", "nyc-live", "NYC data for agents", "Cameras, subway, Citi Bike, 311, and weather with provenance on every answer.", "https://live.arinzeokigbo.com", "Live dashboard"],
+  ["Previous research", "Passkeys", "FIDO2 and WebAuthn", "Browser-native authentication research from Queralt Inc., a previous role.", "/projects/browser-authentication", "Read the project"],
+] as const;
+
+export default function LabPage() {
   return (
-    <>
-      <PageIntro
-        label="THE LABORATORY"
-        title="Thinking you can touch."
-        description="Experiments that turn the hidden parts of software into something you can see, pull apart, and play with."
-      />
-      <div className="shell">
-        <section className="lab-section">
-          <Label>01 / MOTION, UNDER THE MICROSCOPE</Label>
-          <SplitText as="h2" text="A little push. A real response." by="word" />
-          <p>
-            A spring’s personality comes from its stiffness and damping. Tune both, move the target,
-            and watch the solver respond.
-          </p>
-          <div className="experiment-shell">
-            <SpringLab />
-          </div>
-        </section>
-        <section className="lab-section" id="proof">
-          <Label>02 / THE EXACT MESSAGE MATTERS</Label>
-          <SplitText as="h2" text="A small change. A different proof." by="word" />
-          <p>
-            Create a temporary key, sign a message, then put the signature to the test. Change one
-            character and see how public-key verification responds.
-          </p>
-          <div className="experiment-shell">
-            <ProofLabMount />
-          </div>
-        </section>
-        <section className="lab-section" id="ceremony">
-          <Label>03 / BROWSER-NATIVE AUTHENTICATION</Label>
-          <SplitText as="h2" text="A ceremony, made visible." by="word" />
-          <p>
-            Inspect what happens when a browser creates a passkey and verifies an assertion. Run the
-            sample to explore the protocol; creating a real credential always requires your action.
-          </p>
-          <div className="experiment-shell ceremony-panel">
-            <CeremonyMount
-              loadLabel="Load authentication lab"
-              loadHint="Runs in your browser. No account required."
-            />
-          </div>
-        </section>
-        <section className="lab-section">
-          <Label>04 / PHYSICAL INTERFACES</Label>
-          <SplitText as="h2" text="Pick up an idea." by="word" />
-          <p>
-            Drag the cards to explore the stack. A small experiment in direct manipulation, with
-            ordinary links underneath.
-          </p>
-          <div className="experiment-shell">
-            <ProjectStack
-              items={projects.slice(0, 4).map((p) => ({
-                title: p.name,
-                description: p.description,
-                href: `/projects/${p.slug}`,
-              }))}
-            />
-          </div>
-        </section>
-      </div>
-    </>
+    <MinPage label="Lab" title="Lab." intro="Small things you can operate, not just read about.">
+      <MinSection label="01 / Demos">
+        <ul className="min-rows">
+          {DEMOS.map(([year, name, role, line, href, link]) => (
+            <li key={name}>
+              <span className="min-year">{year}</span>
+              <span>
+                <strong>{name}</strong><em>{role}</em><p>{line}</p>
+                {href.startsWith("http") ? <a href={href}>{link} ↗</a> : <IntentLink href={href}>{link} ↗</IntentLink>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </MinSection>
+    </MinPage>
   );
 }

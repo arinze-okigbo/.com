@@ -53,7 +53,7 @@ export async function GET(request: Request) {
           }}
         >
           <span>arinzeokigbo.com</span>
-          <span style={{ color: "#c2f6bd" }}>Curiosity, made concrete.</span>
+          <span style={{ color: "#c2f6bd" }}>AI, cybersecurity, entrepreneurship.</span>
         </div>
       </div>
     ),

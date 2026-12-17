@@ -1,152 +1,53 @@
-import { Icon } from "@/components/hive/Icon";
-import Link from "next/link";
-import {
-  ContactBanner,
-  Label,
-  SectionHeading,
-  Source,
-  pageMeta,
-} from "@/components/hive/Primitives";
-import { PhysicsTags } from "@/components/hive/Experiments";
-import { profile, sources } from "@/content/hive";
-import { SplitText } from "@/components/hive/Motion";
-import { Portrait } from "@/components/hive/Portrait";
-import "@/components/hive/portrait-design.css";
-export const metadata = pageMeta(
-  "About",
-  "The person behind the systems: Arinze Okigbo, founder and Computer Science student at NYU.",
-  "/about",
-);
-export default function About() {
+import type { Metadata } from "next";
+import Image from "next/image";
+import { MinPage, MinSection } from "@/components/minimal/Page";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Arinze Okigbo: co-founder and CEO of Splita, security engineering at Cyera, computer science at NYU Class of 2028. AI, cybersecurity, entrepreneurship.",
+  alternates: { canonical: "https://arinzeokigbo.com/about" },
+};
+
+export default function AboutPage() {
   return (
-    <div className="portrait-about-page">
-      <section className="portrait-about-intro shell" data-portrait-stage>
-        <div className="portrait-about-copy">
-          <Label>THE PERSON BEHIND THE WORK</Label>
-          <SplitText
-            as="h1"
-            text="Always asking. Always building."
-            by="word"
-            className="portrait-about-title"
-          />
+    <MinPage
+      label="About"
+      title="Arinze Okigbo."
+      intro="I work on AI, cybersecurity, and entrepreneurship. Control before capability. Commit before anyone pays."
+    >
+      <MinSection label="01 / Now">
+        <div className="min-prose">
           <p>
-            I’m Arinze. I work across software, security, and products—with a particular interest in
-            the systems people depend on.
-          </p>
-          <Link href="/work" className="text-link">
-            Follow the work{" "}
-            <span aria-hidden="true">
-              <Icon name="arrow-up-right" />
-            </span>
-          </Link>
-        </div>
-        <div className="portrait-about-image">
-          <Portrait variant="about" />
-        </div>
-        <div className="portrait-about-note">
-          <span aria-hidden="true">
-            <Icon name="arrow-up-right" />
-          </span>
-          <p>
-            The tools change.
-            <br />
-            The curiosity stays.
-          </p>
-        </div>
-      </section>
-      <section className="story-grid shell">
-        <div>
-          <Label>01 / THE STORY</Label>
-          <h2>A curious path.</h2>
-        </div>
-        <div className="story-body">
-          <p>
-            I started early: a 2018 internship at Ventures Platform Fund in Nigeria, working on data
-            security, server management, and operations. Later, I founded TechBuzz, a media platform
-            about technology and society.
+            I am co-founder and CEO of Splita, commit-first group payments. I am a GRC and
+            Security Engineering Intern in the Office of the CISO at Cyera. I study computer
+            science at NYU, Class of 2028.
           </p>
           <p>
-            Building the platform meant building the site, working with writers, setting the
-            editorial direction, and figuring out the operations. I’m still drawn to work that
-            crosses those boundaries.
+            Before Cyera I researched browser-native authentication at Queralt Inc.: FIDO2, PKI,
+            and Microsoft Entra ID, including government-level digital identity work in Senegal
+            and Nigeria. That is a previous role.
           </p>
+        </div>
+      </MinSection>
+      <MinSection label="02 / Story" heading="Nigeria to New York.">
+        <div className="min-prose">
           <p>
-            Now, that work is group payments at Splita and security engineering at Cyera. Before
-            that, I researched browser-native authentication at Queralt.
+            I grew up in Nigeria and moved to the United States in 2021. I interned at Ventures
+            Platform in 2018, founded TechBuzz as a teenager, sprinted at Trinity College (100m
+            in 10.82s), then transferred to NYU.
           </p>
-          <p>{profile.education}</p>
-          <Source href={sources.background} label="Background" />{" "}
-          <Source href={sources.nyu} label="NYU announcement" />{" "}
-          <Source href={sources.cyera} label="Cyera announcement" />
+          <p>The throughline is systems people have to trust: identity, payments, and AI agents.</p>
         </div>
-      </section>
-      <section className="section shell">
-        <SectionHeading label="02 / HOW I WORK" title="Direction is the craft." />
-        <div className="principles-grid">
-          <div className="principle">
-            <span>01</span>
-            <h3>Start with the system.</h3>
-            <p>
-              Understand the protocol, the people, and the constraints. The interface is only one
-              part of the problem.
-            </p>
-          </div>
-          <div className="principle">
-            <span>02</span>
-            <h3>Build to find out.</h3>
-            <p>
-              Give an idea something to stand on: a prototype, an experiment, or a working
-              implementation.
-            </p>
-          </div>
-          <div className="principle">
-            <span>03</span>
-            <h3>Test the assumptions.</h3>
-            <p>
-              A useful result should stand up to questions. Check the details, try the edge cases,
-              and keep learning from what happens.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section className="story-grid shell">
-        <div>
-          <Label>03 / OFF THE CLOCK</Label>
-          <h2>
-            Another kind
-            <br />
-            of momentum.
-          </h2>
-        </div>
-        <div className="story-body">
-          <p>
-            I competed in track and field at Trinity College. The public athletics record lists
-            sprinting events and results.
-          </p>
-          <Source
-            href="https://www.tfrrs.org/athletes/8992717/Trinity_CT/Arinze_Okigbo"
-            label="Trinity track & field results"
-          />
-          <h3>
-            The tools change.
-            <br />
-            The curiosity stays.
-          </h3>
-          <PhysicsTags
-            tags={[
-              "WebAuthn",
-              "TypeScript",
-              "Product",
-              "FIDO2",
-              "Identity",
-              "AI systems",
-              "PKI",
-              "3D web",
-            ]}
-          />
-        </div>
-      </section>
-      <ContactBanner />
-    </div>
+        <p className="min-coords">Nigeria 9.08° N, 8.68° E → New York City 40.71° N, 74.01° W</p>
+        <Image
+          className="min-portrait"
+          src="/portrait.webp"
+          alt="Portrait of Arinze Okigbo"
+          width={160}
+          height={160}
+        />
+      </MinSection>
+    </MinPage>
   );
 }

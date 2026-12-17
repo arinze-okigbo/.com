@@ -76,8 +76,8 @@ export const experience = [
   },
   {
     org: "Queralt Inc.",
-    role: "Browser authentication research",
-    period: "2025 —",
+    role: "Browser authentication research (previous role)",
+    period: "Previous role",
     body: "Browser-based certificate authentication. Integration pathways across FIDO2, PKI, Microsoft Entra ID, and Windows Hello.",
     href: "https://www.queraltinc.com",
   },

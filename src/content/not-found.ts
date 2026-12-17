@@ -3,7 +3,7 @@ import type { NamedLink } from "@/content/types";
 /** 404 page copy — `docs/05 §3.7`. No 3D, no motion. */
 export const NOT_FOUND = {
   heading: "No page at this address.",
-  body: "The link is wrong, or the page moved. Everything lives on one page: Splita, browser-native authentication at Queralt Inc., SkyView, and how to reach me.",
+  body: "The link is wrong, or the page moved. Start from home: Splita, Cyera, projects, writing, and how to reach me.",
   /** [R12] information-bearing, never "go back" or "home". */
   homeLink: { label: "Arinze Okigbo — the home page", href: "/" } satisfies NamedLink,
   emailAction: {
