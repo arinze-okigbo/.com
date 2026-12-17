@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IntentLink } from "@/components/hive/IntentLink";
+import { WritingIndex } from "@/components/minimal/WritingIndex";
 import { MinPage, MinSection } from "@/components/minimal/Page";
 import { getPublishedPosts } from "@/content/writing/posts";
 import { getHiveContent } from "@/lib/hive/feeds";
@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   title: "Writing",
   description: "Writing by Arinze Okigbo on AI agents and control, cybersecurity and digital identity, and building companies.",
   alternates: { canonical: "https://arinzeokigbo.com/writing" },
+  openGraph: { title: "Writing | Arinze Okigbo", images: ["/api/og?title=Writing"] },
+  twitter: { card: "summary_large_image", images: ["/api/og?title=Writing"] },
 };
 
 export default async function WritingPage() {
@@ -21,18 +23,7 @@ export default async function WritingPage() {
   return (
     <MinPage label="Writing" title="Writing." intro="AI agents and control, cybersecurity and digital identity, building companies.">
       <MinSection label="01 / Essays">
-        <ul className="min-rows">
-          {articles.map((a) => (
-            <li key={a.slug}>
-              <span className="min-year">{new Date(a.date).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}</span>
-              <span>
-                <strong>{a.title}</strong>
-                <p>{a.subtitle}</p>
-                <IntentLink href={`/writing/${a.slug}`}>Read ↗</IntentLink>
-              </span>
-            </li>
-          ))}
-        </ul>
+        <WritingIndex articles={articles} />
         <p className="min-note">
           Also on <a href="https://arinzeokigbo.substack.com">Substack ↗</a> and <a href="/feed.xml">RSS ↗</a>.
         </p>

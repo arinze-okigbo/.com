@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { MinPage, MinSection } from "@/components/minimal/Page";
 
 export const metadata: Metadata = {
@@ -6,6 +7,8 @@ export const metadata: Metadata = {
   description:
     "Work history: Splita co-founder and CEO, Cyera security engineering, NYU computer science. Queralt Inc. is a previous role.",
   alternates: { canonical: "https://arinzeokigbo.com/work" },
+  openGraph: { title: "Work | Arinze Okigbo", images: ["/api/og?title=Work"] },
+  twitter: { card: "summary_large_image", images: ["/api/og?title=Work"] },
 };
 
 const ROLES = [
@@ -17,6 +20,13 @@ const ROLES = [
   ["2018", "Ventures Platform", "Intern", "Data security, server management, and operations in Nigeria.", null, null],
 ] as const;
 
+const LOGOS: Record<string, string> = {
+  Splita: "/brand/splita-supplied.jpg",
+  Cyera: "/brand/cyera.svg",
+  "Queralt Inc.": "/brand/queralt.png",
+  TechBuzz: "/brand/techbuzz.jpeg",
+};
+
 export default function WorkPage() {
   return (
     <MinPage label="Work" title="Work." intro="Splita, Cyera, and NYU now. Queralt before that.">
@@ -26,6 +36,9 @@ export default function WorkPage() {
             <li key={org}>
               <span className="min-year">{year}</span>
               <span>
+                {LOGOS[org] ? (
+                  <span className="company-logo"><Image src={LOGOS[org]} alt={`${org} logo`} width={96} height={48} /></span>
+                ) : null}
                 <strong>{org}</strong>
                 <em>{role}</em>
                 <p>{line}</p>

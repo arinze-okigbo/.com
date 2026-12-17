@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   title: "Projects",
   description: "Projects by Arinze Okigbo: Splita, nyc-live, SkyView, and browser-native identity research.",
   alternates: { canonical: "https://arinzeokigbo.com/projects" },
+  openGraph: { title: "Projects | Arinze Okigbo", images: ["/api/og?title=Projects"] },
+  twitter: { card: "summary_large_image", images: ["/api/og?title=Projects"] },
 };
 
 const PROJECTS = [
@@ -30,6 +32,19 @@ export default function ProjectsPage() {
                 <IntentLink href={href}>Open project ↗</IntentLink>
               </span>
             </li>
+          ))}
+        </ul>
+      </MinSection>
+      <MinSection label="02 / More">
+        <ul className="min-rows">
+          {[
+            ["LinkedIn+", "Browser tooling", "/projects/linkedin-plus"],
+            ["Campus Bookshelf", "Campus marketplace", "/projects/campus-bookshelf"],
+            ["Homework Chatbot", "AI study assistant", "/projects/homework-chatbot"],
+            ["Library Management", "Java application", "/projects/library-management"],
+            ["Scanner", "C systems", "/projects/scanner"],
+          ].map(([name, role, href]) => (
+            <li key={name}><span className="min-year">Project</span><span><strong>{name}</strong><em>{role}</em><IntentLink href={href}>Open project ↗</IntentLink></span></li>
           ))}
         </ul>
       </MinSection>

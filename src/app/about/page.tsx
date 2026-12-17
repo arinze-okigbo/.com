@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description:
     "Arinze Okigbo: co-founder and CEO of Splita, security engineering at Cyera, computer science at NYU Class of 2028. AI, cybersecurity, entrepreneurship.",
   alternates: { canonical: "https://arinzeokigbo.com/about" },
+  openGraph: { title: "About | Arinze Okigbo", images: ["/api/og?title=About"] },
+  twitter: { card: "summary_large_image", images: ["/api/og?title=About"] },
 };
 
 export default function AboutPage() {
@@ -16,6 +18,13 @@ export default function AboutPage() {
       title="Arinze Okigbo."
       intro="I work on AI, cybersecurity, and entrepreneurship. Control before capability. Commit before anyone pays."
     >
+              <Image
+          className="min-portrait"
+          src="/portrait.webp"
+          alt="Portrait of Arinze Okigbo"
+          width={160}
+          height={160}
+        />
       <MinSection label="01 / Now">
         <div className="min-prose">
           <p>
@@ -40,13 +49,6 @@ export default function AboutPage() {
           <p>The throughline is systems people have to trust: identity, payments, and AI agents.</p>
         </div>
         <p className="min-coords">Nigeria 9.08° N, 8.68° E → New York City 40.71° N, 74.01° W</p>
-        <Image
-          className="min-portrait"
-          src="/portrait.webp"
-          alt="Portrait of Arinze Okigbo"
-          width={160}
-          height={160}
-        />
       </MinSection>
     </MinPage>
   );

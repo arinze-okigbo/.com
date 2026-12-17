@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "Now",
   description: "What Arinze Okigbo is doing now: Splita, Cyera security engineering, NYU computer science.",
   alternates: { canonical: "https://arinzeokigbo.com/now" },
+  openGraph: { title: "Now | Arinze Okigbo", images: ["/api/og?title=Now"] },
+  twitter: { card: "summary_large_image", images: ["/api/og?title=Now"] },
 };
 
 export default function NowPage() {

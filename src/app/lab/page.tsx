@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { IntentLink } from "@/components/hive/IntentLink";
+import { ProofLabMount } from "@/components/hive/ProofLabMount";
 import { MinPage, MinSection } from "@/components/minimal/Page";
 
 export const metadata: Metadata = {
   title: "Lab",
   description: "Playable demos: commit-first payments, live NYC data for agents, and passkey authentication.",
   alternates: { canonical: "https://arinzeokigbo.com/lab" },
+  openGraph: { title: "Lab | Arinze Okigbo", images: ["/api/og?title=Lab"] },
+  twitter: { card: "summary_large_image", images: ["/api/og?title=Lab"] },
 };
 
 const DEMOS = [
@@ -29,6 +32,9 @@ export default function LabPage() {
             </li>
           ))}
         </ul>
+      </MinSection>
+    <MinSection label="02 / Signatures" heading="Sign it. Verify it. Locally.">
+        <ProofLabMount />
       </MinSection>
     </MinPage>
   );

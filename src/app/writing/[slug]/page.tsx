@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { substack } = await getHiveContent();
   const post = substack.items.find((p) => p.slug === slug);
   const local = getPublishedPost(slug);
-  if (post) return { title: post.title, description: post.subtitle, alternates: { canonical: `https://arinzeokigbo.com/writing/${slug}` } };
-  if (local) return { title: local.frontmatter.title, description: local.frontmatter.description, alternates: { canonical: `https://arinzeokigbo.com/writing/${slug}` } };
+  if (post) return { title: post.title, description: post.subtitle, openGraph: { images: [`/api/og?title=${encodeURIComponent(post.title)}`] }, alternates: { canonical: `https://arinzeokigbo.com/writing/${slug}` } };
+  if (local) return { title: local.frontmatter.title, description: local.frontmatter.description, openGraph: { images: [`/api/og?title=${encodeURIComponent(local.frontmatter.title)}`] }, alternates: { canonical: `https://arinzeokigbo.com/writing/${slug}` } };
   return { title: "Article not found" };
 }
 
