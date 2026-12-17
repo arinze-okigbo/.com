@@ -71,8 +71,8 @@ export default function About() {
             crosses those boundaries.
           </p>
           <p>
-            Now, that work includes group payments at Splita, browser-native authentication at
-            Queralt, and data security at Cyera.
+            Now, that work is group payments at Splita and security engineering at Cyera. Before
+            that, I researched browser-native authentication at Queralt.
           </p>
           <p>{profile.education}</p>
           <Source href={sources.background} label="Background" />{" "}
