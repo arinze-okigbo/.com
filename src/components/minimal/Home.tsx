@@ -120,17 +120,31 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const els = rootRef.current?.querySelectorAll(".min-reveal");
-    if (!els || typeof IntersectionObserver === "undefined") {
-      els?.forEach((el) => el.classList.add("is-in"));
+    const root = rootRef.current;
+    const els = root?.querySelectorAll(".min-reveal");
+    if (!root || !els) return;
+    if (
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
       return;
+    // Sections are visible in the server-rendered state. Only now that JS
+    // has initialized do we opt into the hidden pre-reveal state, so a
+    // no-JS or failed-hydration page never hides content.
+    root.classList.add("min-js");
+    if (typeof IntersectionObserver === "undefined") {
+      els.forEach((el) => el.classList.add("is-in"));
+      return () => root.classList.remove("min-js");
     }
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("is-in")),
       { threshold: 0.12 },
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      root.classList.remove("min-js");
+    };
   }, []);
 
   const count = committed.filter(Boolean).length;

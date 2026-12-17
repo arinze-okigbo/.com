@@ -1,5 +1,5 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import Home from "./Home";
 
 describe("minimalist home", () => {
@@ -24,5 +24,41 @@ describe("minimalist home", () => {
     }
     fireEvent.click(screen.getByRole("button", { name: "Pay $240" }));
     expect(screen.getByRole("button", { name: /Paid once, \$240/i })).toBeDisabled();
+  });
+
+  it("only hides reveal sections after JS initializes, then reveals on intersect", () => {
+    let onIntersect: IntersectionObserverCallback | undefined;
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(cb: IntersectionObserverCallback) {
+          onIntersect = cb;
+        }
+        observe() {}
+        disconnect() {}
+        unobserve() {}
+      },
+    );
+    try {
+      const { container } = render(<Home />);
+      const root = container.querySelector(".min");
+      const sections = container.querySelectorAll(".min-reveal");
+      expect(sections.length).toBeGreaterThan(0);
+      // JS initialized: hidden pre-reveal state is now allowed (CSS scopes
+      // it under .min-js, so server-rendered/no-JS markup stays visible).
+      expect(root).toHaveClass("min-js");
+      sections.forEach((el) => expect(el).not.toHaveClass("is-in"));
+      act(() => {
+        onIntersect?.(
+          [...sections].map(
+            (target) => ({ isIntersecting: true, target }) as IntersectionObserverEntry,
+          ),
+          {} as IntersectionObserver,
+        );
+      });
+      sections.forEach((el) => expect(el).toHaveClass("is-in"));
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
