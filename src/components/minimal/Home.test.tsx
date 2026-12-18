@@ -9,9 +9,9 @@ describe("minimalist home", () => {
     expect(screen.getByRole("heading", { name: /ARINZE/i })).toBeInTheDocument();
     expect(screen.getAllByText("Co-founder and CEO").length).toBeGreaterThan(0);
     expect(screen.getByText("Previous role")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /GitHub repo/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Live dashboard/i })).toHaveAttribute(
       "href",
-      "https://github.com/arinze-okigbo/nyc-live",
+      "https://live.arinzeokigbo.com",
     );
   });
 

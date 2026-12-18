@@ -4,7 +4,7 @@ const projectDestinations = {
   splita: "splita.co",
   "browser-authentication": "queraltinc.com",
   skyview: "github.com/arinze-okigbo/sky-view",
-  "nyc-live": "github.com/arinze-okigbo/nyc-live",
+  "nyc-live": "live.arinzeokigbo.com",
   "linkedin-plus": "github.com/arinze-okigbo/linkedin-plus-bookmarklet",
   "campus-bookshelf": "github.com/arinze-okigbo/tindext-v2",
   "homework-chatbot": "github.com/arinze-okigbo/HomeworkAIChatBot",

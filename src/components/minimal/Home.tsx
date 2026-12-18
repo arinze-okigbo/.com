@@ -367,6 +367,11 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <p className="min-note">
+          Mini projects live under{" "}
+          <a href="https://live.arinzeokigbo.com">live.arinzeokigbo.com</a>, starting with the
+          nyc-live dashboard.
+        </p>
       </section>
 
       <section className="min-section min-reveal" aria-label="Writing">

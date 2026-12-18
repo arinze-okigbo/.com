@@ -113,7 +113,7 @@ projects.push(
     lesson:
       "The public README explicitly separates implemented adapters from upstream verification and camera-density gates. Missing data remains visible as a status.",
     stack: ["Python", "MCP", "DuckDB", "YOLO", "Live data"],
-    url: "https://github.com/arinze-okigbo/nyc-live",
+    url: "https://live.arinzeokigbo.com",
     source: "https://github.com/arinze-okigbo/nyc-live",
     visual: "globe",
   },
