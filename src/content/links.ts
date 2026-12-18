@@ -1,4 +1,4 @@
-// Single place to flip nyc-live back to the dashboard once
-// live.arinzeokigbo.com is deployed. Until then, point at the repo.
-export const NYC_LIVE_URL = "https://github.com/arinze-okigbo/nyc-live";
-export const NYC_LIVE_LABEL = "GitHub repo";
+// nyc-live dashboard, deployed at live.arinzeokigbo.com.
+// Mini projects live under live.arinzeokigbo.com; flip here if that changes.
+export const NYC_LIVE_URL = "https://live.arinzeokigbo.com";
+export const NYC_LIVE_LABEL = "Live dashboard";
