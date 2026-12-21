@@ -91,7 +91,7 @@
 }
 .min-portrait-about {
   display: block;
-  width: clamp(8rem, 18vw, 10rem);
+  width: 10rem;
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
