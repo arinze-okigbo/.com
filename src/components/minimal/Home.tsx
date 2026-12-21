@@ -369,7 +369,7 @@ export default function Home() {
         </ul>
         <p className="min-note">
           Mini projects live under{" "}
-          <a href="https://live.arinzeokigbo.com">live.arinzeokigbo.com</a>, starting with the
+          <a href="https://nyclive.arinzeokigbo.com">nyclive.arinzeokigbo.com</a>, starting with the
           nyc-live dashboard.
         </p>
       </section>
