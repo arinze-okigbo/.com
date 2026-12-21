@@ -18,13 +18,16 @@ export default function AboutPage() {
       title="Arinze Okigbo."
       intro="I work on AI, cybersecurity, and entrepreneurship. Control before capability. Commit before anyone pays."
     >
-              <Image
-          className="min-portrait"
+      <div className="min-about-portrait">
+        <Image
+          className="min-portrait min-portrait-about"
           src="/portrait.webp"
           alt="Portrait of Arinze Okigbo"
           width={160}
           height={160}
+          priority
         />
+      </div>
       <MinSection label="01 / Now">
         <div className="min-prose">
           <p>

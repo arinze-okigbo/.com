@@ -84,6 +84,19 @@
   border: 1px solid var(--line);
   position: relative;
 }
+.min-about-portrait {
+  max-width: var(--min-max);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 5vw, 3rem) 0;
+}
+.min-portrait-about {
+  display: block;
+  width: 10rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+}
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
