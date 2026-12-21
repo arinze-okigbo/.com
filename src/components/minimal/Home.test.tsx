@@ -11,7 +11,7 @@ describe("minimalist home", () => {
     expect(screen.getByText("Previous role")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Live dashboard/i })).toHaveAttribute(
       "href",
-      "https://live.arinzeokigbo.com",
+      "https://nyclive.arinzeokigbo.com",
     );
   });
 
