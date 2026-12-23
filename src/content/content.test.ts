@@ -122,7 +122,7 @@ describe("R9 — the headings-only test", () => {
   });
 
   it("conveys the three strongest pieces of evidence", () => {
-    expect(fullChain).toContain("Splita — group payments collected up front");
+    expect(fullChain).toContain("Splita — commit-first group payments");
     expect(fullChain).toContain(
       "Browser-native authentication — FIDO2, PKI, and Microsoft Entra ID",
     );

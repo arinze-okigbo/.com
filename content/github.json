@@ -19,21 +19,6 @@
       "stars": 0
     },
     {
-      "name": "nyc-live",
-      "url": "https://github.com/arinze-okigbo/nyc-live",
-      "description": null,
-      "language": "Python",
-      "languages": [
-        "Python",
-        "JavaScript",
-        "CSS",
-        "HTML",
-        "Just"
-      ],
-      "updatedAt": "2026-09-10T01:09:40Z",
-      "stars": 0
-    },
-    {
       "name": "nyclive",
       "url": "https://github.com/arinze-okigbo/nyclive",
       "description": null,
@@ -67,7 +52,7 @@
     {
       "name": "splita-coming-soon",
       "url": "https://github.com/arinze-okigbo/splita-coming-soon",
-      "description": "A coming soon landing page for Splita, a platform that simplifies group payments by collecting everyone’s share upfront.",
+      "description": "A coming soon landing page for Splita, a platform that simplifies group payments through commit-first payments: everyone commits before anyone pays.",
       "language": "TypeScript",
       "languages": [
         "TypeScript",

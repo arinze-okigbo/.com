@@ -141,7 +141,7 @@ describe("MetaLine", () => {
 describe("SectionHeading", () => {
   it("renders an h2 by default and omits the intro when absent", () => {
     const { container } = render(
-      <SectionHeading id="work-heading">Splita collects every share up front</SectionHeading>,
+      <SectionHeading id="work-heading">Splita commits every share before anyone pays</SectionHeading>,
     );
 
     expect(screen.getByRole("heading", { level: 2 })).toHaveAttribute("id", "work-heading");

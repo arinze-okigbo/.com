@@ -21,11 +21,11 @@ export const projects: Project[] = [
     eyebrow: "FINTECH / COMPANY",
     description: "A better beginning for group payments.",
     problem:
-      "Organizing a group purchase means coordinating people and money. Splita puts collection before the purchase.",
+      "Organizing a group purchase means coordinating people and money. Splita puts commitment before the purchase.",
     build:
-      "Each person pays their share first. The platform then pays vendors in full. I lead vision, product strategy, user research, product development, branding, and partnerships.",
+      "Everyone commits to their share before anyone pays. Splita is the authorization layer: each person authorizes their own share, and the merchant is paid only once the whole group has committed. Splita never holds funds. I lead vision, product strategy, user research, product development, branding, and partnerships.",
     lesson:
-      "The product model starts with a clear sequence: collect the shares, then pay together.",
+      "The product model starts with a clear sequence: everyone commits, then the group pays together.",
     stack: ["Group payments", "Product strategy", "User research"],
     url: "https://splita.co",
     source:
@@ -103,18 +103,19 @@ export const primarySource =
 projects.push(
   {
     slug: "nyc-live",
-    name: "NYC Live",
-    eyebrow: "CIVIC DATA / SYSTEMS",
-    description: "One city. A shared service layer for its live signals.",
+    name: "nyc-live",
+    eyebrow: "CIVIC DATA / LIVE PLATFORM",
+    description:
+      "Live NYC data for AI agents: 35 live feeds, a map dashboard, a public MCP server and Ask NYC.",
     problem:
-      "Transit, camera, bike-share, weather, and civic records arrive through separate public systems.",
+      "Transit, camera, bike-share, weather, and civic records arrive through separate public systems, with no single place an AI agent can ask what is happening in New York right now.",
     build:
-      "An MCP server exposes typed NYC data tools. A camera-density pipeline writes counts to DuckDB. A map dashboard consumes the same service layer for transit, Citi Bike, 311, weather, and cameras.",
+      "nyc-live is a live platform that normalizes 35 public feeds (subway, Citi Bike, weather, alerts, 311, cameras and more) behind one service layer. People get a map dashboard and Ask NYC, a multi-turn assistant with a Use my location option. AI agents get live markdown and JSON endpoints, a copy-paste prompt, and a public MCP server. It runs on one small VM and uses no paid APIs.",
     lesson:
-      "The public README explicitly separates implemented adapters from upstream verification and camera-density gates. Missing data remains visible as a status.",
-    stack: ["Python", "MCP", "DuckDB", "YOLO", "Live data"],
+      "Every answer carries timestamps and sources, and gaps stay visible instead of hidden. Typically 34 of the 35 feeds are fresh. DOT traffic speeds have been withheld since December 11. Crowd density is a sampled estimate, not a count.",
+    stack: ["Python", "MCP", "DuckDB", "Live data"],
     url: "https://nyclive.arinzeokigbo.com",
-    source: "https://github.com/arinze-okigbo/nyc-live",
+    source: "https://nyclive.arinzeokigbo.com/methodology",
     visual: "globe",
   },
   {

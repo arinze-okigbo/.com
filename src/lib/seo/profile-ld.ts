@@ -57,7 +57,7 @@ export const profileGraph = {
           "@type": "Occupation",
           name: "Co-founder and CEO, Splita",
           description:
-            "Commit-first group payments: everyone commits their share before the merchant is paid.",
+            "Commit-first group payments: everyone commits to their share before anyone pays. Splita is the authorization layer and never holds funds.",
         },
         {
           "@type": "Occupation",
@@ -88,6 +88,8 @@ export const profileGraph = {
           "@type": "SoftwareApplication",
           name: "nyc-live",
           url: NYC_LIVE_URL,
+          description:
+            "Live platform giving people and AI agents current New York City data from 35 live feeds.",
           applicationCategory: "DeveloperApplication",
         },
         { "@type": "WebPage", name: "Splita", url: `${ORIGIN}/projects/splita` },
@@ -99,6 +101,8 @@ export const profileGraph = {
       "@id": `${ORIGIN}/#splita`,
       name: "Splita Inc.",
       url: "https://splita.co",
+      description:
+        "Commit-first group payments. Everyone commits before anyone pays. Splita is the authorization layer and never holds funds.",
       founder: { "@id": PERSON_ID },
     },
     {
