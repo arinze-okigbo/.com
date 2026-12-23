@@ -10,8 +10,10 @@ test("theme wipe preserves immediate raw pointer navigation", async ({ page, isM
   await page.goto("/", { waitUntil: "networkidle" });
   const lab = await page.locator('.desktop-nav a[href="/lab"]').boundingBox();
   expect(lab).not.toBeNull();
-  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  // Apple Light is the default, so the wipe is exercised by switching to dark.
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   // Deliberately bypass locator actionability waiting: a real click during the wipe
   // must hit the link, even while the decorative animation is still running.
   await page.waitForTimeout(50);
@@ -24,13 +26,14 @@ test("theme wipe preserves immediate raw pointer navigation", async ({ page, isM
 
 test("theme wipe cleans up rapid toggles and respects reduced motion", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   expect(await page.locator(".hive-theme-wipe").count()).toBeLessThanOrEqual(1);
   await expect(page.locator(".hive-theme-wipe")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.getByRole("button", { name: "Switch to light mode" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator(".hive-theme-wipe")).toHaveCount(0);
 });

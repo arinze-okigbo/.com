@@ -18,33 +18,48 @@ const PROJECTS = [
   ["Previous research", "Browser-native identity", "FIDO2, PKI, Entra ID", "Passwordless authentication across the browser boundary, at Queralt Inc.", "/brand/queralt.png", "Queralt logo", "/projects/browser-authentication"],
 ] as const;
 
+const MORE = [
+  ["LinkedIn+", "Browser tooling", "/projects/linkedin-plus"],
+  ["Campus Bookshelf", "Campus marketplace", "/projects/campus-bookshelf"],
+  ["Homework Chatbot", "AI study assistant", "/projects/homework-chatbot"],
+  ["Library Management", "Java application", "/projects/library-management"],
+  ["Scanner", "C systems", "/projects/scanner"],
+] as const;
+
 export default function ProjectsPage() {
   return (
     <MinPage label="Projects" title="Projects." intro="Things I have built and run. Mini projects live under nyclive.arinzeokigbo.com.">
-      <MinSection label="01 / Selected">
-        <ul className="min-work">
+      <MinSection label="Selected">
+        <ul className="min-tiles">
           {PROJECTS.map(([year, name, role, line, img, alt, href]) => (
             <li key={name}>
-              <span className="min-year">{year}</span>
-              <span className="min-thumb"><Image src={img} alt={alt} width={320} height={200} /></span>
-              <span className="min-work-copy">
-                <strong>{name}</strong><em>{role}</em><span>{line}</span>
-                <IntentLink href={href}>Open project ↗</IntentLink>
+              <span className="min-tile-copy">
+                <span className="min-year">{year}</span>
+                <strong>{name}</strong>
+                <em>{role}</em>
+                <span>{line}</span>
+                <IntentLink href={href}>
+                  Open project <span aria-hidden="true">&gt;</span>
+                </IntentLink>
+              </span>
+              <span className={`min-thumb${img.endsWith(".jpg") ? "" : " is-logo"}`}>
+                <Image src={img} alt={alt} width={960} height={600} />
               </span>
             </li>
           ))}
         </ul>
       </MinSection>
-      <MinSection label="02 / More">
+      <MinSection label="More" heading="More projects.">
         <ul className="min-rows">
-          {[
-            ["LinkedIn+", "Browser tooling", "/projects/linkedin-plus"],
-            ["Campus Bookshelf", "Campus marketplace", "/projects/campus-bookshelf"],
-            ["Homework Chatbot", "AI study assistant", "/projects/homework-chatbot"],
-            ["Library Management", "Java application", "/projects/library-management"],
-            ["Scanner", "C systems", "/projects/scanner"],
-          ].map(([name, role, href]) => (
-            <li key={name}><span className="min-year">Project</span><span><strong>{name}</strong><em>{role}</em><IntentLink href={href}>Open project ↗</IntentLink></span></li>
+          {MORE.map(([name, role, href]) => (
+            <li key={name}>
+              <span className="min-year">Project</span>
+              <span>
+                <strong>{name}</strong>
+                <em>{role}</em>
+                <IntentLink href={href}>Open project</IntentLink>
+              </span>
+            </li>
           ))}
         </ul>
       </MinSection>

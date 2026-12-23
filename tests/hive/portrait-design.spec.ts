@@ -16,8 +16,19 @@ for (const route of ["/", "/about"]) {
     const box = await portrait.boundingBox();
     expect(box).not.toBeNull();
     const viewport = page.viewportSize()!;
-    expect(box!.width).toBeGreaterThanOrEqual(160);
-    expect(box!.y).toBeLessThan(viewport.height - 80);
+    if (route === "/") {
+      // B Apple Light home: a small round portrait beside the name, fixed geometry.
+      expect(box!.width).toBeGreaterThanOrEqual(40);
+      expect(box!.width).toBeLessThanOrEqual(56);
+      expect(Math.abs(box!.width - box!.height)).toBeLessThan(1);
+      await expect(page.locator(".min-id")).toContainText("Arinze Okigbo");
+      expect(box!.y).toBeLessThan(viewport.height - 80);
+    } else {
+      // /about: a large portrait, deliberately not the small home avatar.
+      expect(box!.width).toBeGreaterThan(56);
+      expect(box!.height).toBeGreaterThan(56);
+      expect(box!.width).toBeLessThanOrEqual(viewport.width);
+    }
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 1);
     expect(await portrait.getAttribute("src")).toContain("portrait");
@@ -60,7 +71,7 @@ test("portrait and primary navigation remain available without JavaScript", asyn
   }
 });
 
-test("portrait is a static rectangular photograph, not a tilting avatar", async ({
+test("portrait is a small static round photograph by the name, not a tilting avatar", async ({
   page,
   isMobile,
 }) => {
@@ -70,9 +81,16 @@ test("portrait is a static rectangular photograph, not a tilting avatar", async 
   await expect(image).toBeVisible();
   const box = await image.boundingBox();
   expect(box).not.toBeNull();
-  expect(box!.height).toBeGreaterThan(box!.width);
-  const radius = await image.evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
-  expect(parseFloat(radius)).toBeLessThan(20);
+  // B Apple Light contract: a 44px circle (square box, 50% radius), no frame, no tilt.
+  expect(Math.abs(box!.height - box!.width)).toBeLessThan(1);
+  const style = await image.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { radius: s.borderTopLeftRadius, transform: s.transform };
+  });
+  expect(parseFloat(style.radius)).toBeGreaterThanOrEqual(box!.width / 2 - 1);
+  expect(style.transform).toBe("none");
+  await image.hover();
+  expect(await image.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
   await expect(page.locator("[data-portrait-frame]")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

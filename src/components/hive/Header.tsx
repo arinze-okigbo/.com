@@ -132,10 +132,7 @@ function Navigation({ pathname }: { pathname: string }) {
           aria-label="ao — Arinze Okigbo home"
           onClick={() => setOpen(false)}
         >
-          ao
-          <span>
-            <Icon name="arrow-up-right" />
-          </span>
+          Arinze Okigbo
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map(([label, href]) => (

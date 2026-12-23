@@ -43,7 +43,7 @@ function playClick() {
   }
 }
 
-let ephemeralLight = false;
+let ephemeralLight = true;
 function readTheme() {
   try {
     const saved = localStorage.getItem("hive-theme");
@@ -61,7 +61,7 @@ function subscribeTheme(callback: () => void) {
   };
 }
 export function ThemeToggle() {
-  const light = useSyncExternalStore(subscribeTheme, readTheme, () => false);
+  const light = useSyncExternalStore(subscribeTheme, readTheme, () => true);
   const reduced = useReducedMotion();
   const pathname = usePathname();
   const cancelWipe = useRef<(() => void) | null>(null);

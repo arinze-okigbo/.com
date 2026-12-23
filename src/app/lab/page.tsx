@@ -28,7 +28,7 @@ export default function LabPage() {
               <span className="min-year">{year}</span>
               <span>
                 <strong>{name}</strong><em>{role}</em><p>{line}</p>
-                {href.startsWith("http") ? <a href={href}>{link} ↗</a> : <IntentLink href={href}>{link} ↗</IntentLink>}
+                {href.startsWith("http") ? <a href={href}>{link}</a> : <IntentLink href={href}>{link}</IntentLink>}
               </span>
             </li>
           ))}

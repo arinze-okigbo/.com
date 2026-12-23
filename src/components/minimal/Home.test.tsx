@@ -9,8 +9,11 @@ describe("minimalist home", () => {
     expect(
       screen.getByRole("heading", { name: "I build systems people have to trust." }),
     ).toBeInTheDocument();
-    // The giant stacked name is the page's single h1.
-    expect(screen.getByRole("heading", { level: 1, name: "Arinze Okigbo" })).toBeInTheDocument();
+    // The centered headline is the page's single h1; the name sits above it.
+    expect(
+      screen.getByRole("heading", { level: 1, name: "AI, cybersecurity, entrepreneurship." }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Arinze Okigbo")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Portrait of Arinze Okigbo" })).toBeInTheDocument();
     const nycLiveLinks = screen.getAllByRole("link", { name: /Open nyc-live/i });
     expect(nycLiveLinks.length).toBeGreaterThanOrEqual(2);

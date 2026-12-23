@@ -102,9 +102,12 @@ test("signature lab supports keyboard, reduced motion, both themes and close foc
   await opener.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Generate key", exact: true })).toBeVisible();
-  for (const light of [false, true]) {
-    if (light) {
-      await page.getByRole("button", { name: "Switch to light mode" }).click();
+  // Apple Light is the default; audit it first, then switch to dark.
+  for (const dark of [false, true]) {
+    if (dark) {
+      await page.getByRole("button", { name: "Switch to dark mode" }).click();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    } else {
       await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     }
     const audit = await new AxeBuilder({ page })

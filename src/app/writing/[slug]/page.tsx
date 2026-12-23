@@ -59,8 +59,8 @@ export default async function ArticlePage({ params }: Props) {
             : renderPostBody(local!.body)}
         </article>
         <p className="min-links">
-          <IntentLink href="/writing">All writing ↗</IntentLink>
-          {post ? <a href={post.url}>Read on Substack ↗</a> : null}
+          <IntentLink href="/writing">All writing</IntentLink>
+          {post ? <a href={post.url}>Read on Substack</a> : null}
         </p>
       </MinSection>
     </MinPage>

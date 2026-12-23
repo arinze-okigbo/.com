@@ -48,11 +48,8 @@ export const metadata: Metadata = {
   },
 };
 export const viewport: Viewport = {
-  colorScheme: "dark light",
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b0e14" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f7fb" },
-  ],
+  colorScheme: "light dark",
+  themeColor: "#f5f5f7",
 };
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
@@ -63,7 +60,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           nonce={nonce}
           dangerouslySetInnerHTML={{
             __html:
-              "try{document.documentElement.dataset.theme=localStorage.getItem('hive-theme')||'dark'}catch{}",
+              "try{document.documentElement.dataset.theme=localStorage.getItem('hive-theme')||'light'}catch{}",
           }}
         />
       </head>
