@@ -1345,4 +1345,13 @@ header.hive-header::after {
   .min-page-title {
     color: #111;
   }
+  /* Footer text is muted-on-dark on screen; print it dark on white. */
+  .hive-footer,
+  .footer-bottom,
+  .footer-bottom > span,
+  .footer-location,
+  .hive-clock {
+    background: transparent;
+    color: #111;
+  }
 }
