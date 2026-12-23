@@ -9,7 +9,9 @@ describe("minimalist home", () => {
     expect(
       screen.getByRole("heading", { name: "I build systems people have to trust." }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Arinze Okigbo")).toBeInTheDocument();
+    // The giant stacked name is the page's single h1.
+    expect(screen.getByRole("heading", { level: 1, name: "Arinze Okigbo" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Portrait of Arinze Okigbo" })).toBeInTheDocument();
     const nycLiveLinks = screen.getAllByRole("link", { name: /Open nyc-live/i });
     expect(nycLiveLinks.length).toBeGreaterThanOrEqual(2);
     nycLiveLinks.forEach((link) =>
@@ -17,10 +19,9 @@ describe("minimalist home", () => {
     );
     expect(screen.getAllByText("Co-founder and CEO").length).toBeGreaterThan(0);
     expect(screen.getByText("Previous role")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Live dashboard/i })).toHaveAttribute(
-      "href",
-      "https://nyclive.arinzeokigbo.com",
-    );
+    const dashboardLinks = screen.getAllByRole("link", { name: /Live dashboard/i });
+    expect(dashboardLinks.length).toBeGreaterThanOrEqual(1);
+    expect(dashboardLinks.some((link) => link.getAttribute("href") === "https://nyclive.arinzeokigbo.com")).toBe(true);
   });
 
   it("locks Pay until all four commit, then pays once", () => {

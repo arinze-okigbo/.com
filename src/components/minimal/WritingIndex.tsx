@@ -12,8 +12,8 @@ export function WritingIndex({ articles }: { articles: Article[] }) {
   );
   return (
     <>
-      <p>
-        <label>
+      <p className="min-search">
+        <label className="min-mono">
           Search the archive{" "}
           <input
             type="search"
@@ -23,13 +23,13 @@ export function WritingIndex({ articles }: { articles: Article[] }) {
           />
         </label>
       </p>
-      <p role="status">
+      <p role="status" className="min-status min-mono">
         {visible.length} of {articles.length} essays
       </p>
       {visible.length === 0 ? (
         <>
           <h2 className="min-h2">No writing matches those filters.</h2>
-          <button type="button" onClick={() => setQuery("")}>
+          <button type="button" className="min-btn" onClick={() => setQuery("")}>
             Show all essays
           </button>
         </>
