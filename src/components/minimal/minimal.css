@@ -239,7 +239,8 @@
   right: 0;
   height: 100%;
   width: auto;
-  aspect-ratio: 1;
+  /* Rectangular, taller-than-wide photograph; no tilt or 3D transform. */
+  aspect-ratio: 4 / 5;
   max-width: 58vw;
   transform: translate3d(0, calc(var(--par, 0) * 1px), 0);
   /* Mask, not a painted gradient: feathers the left and bottom edges only.
@@ -899,6 +900,17 @@
 .min-section {
   border-top: 1px solid var(--b-line);
 }
+/* Homepage bands: below-fold rendering containment. Content stays in the DOM,
+   accessibility tree, find-in-page and tab order; the browser remembers each
+   band's real height after first render (`auto` keyword). Bands carry their own
+   rules, so the subpage border is not applied unless the band is ruled. */
+.min-band.min-section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 720px;
+}
+.min-band.min-section:not(.min-band-ruled) {
+  border-top: 0;
+}
 .min-page-head + .min-section,
 .min-page-head ~ .min-section {
   padding-top: clamp(2rem, 5vw, 3rem);
@@ -1261,12 +1273,48 @@ header.hive-header::after {
 }
 
 @media print {
+  /* Readable black on white in every band. Accent, rule and inverse tokens are
+     reset too, so no light-on-white text survives (WCAG AA contrast). */
   .min-band {
     background: #fff;
     color: #111;
     --b-fg: #111;
     --b-mut: #333;
     --b-bg: #fff;
+    --b-line: #111;
+    --b-acc: #0b2a8a;
+    --b-inv-bg: #fff;
+    --b-inv-fg: #111;
+    --b-inv-mut: #333;
+    --b-inv-acc: #0b2a8a;
+  }
+  .min-js .min-reveal:not(.is-in) {
+    transform: none;
+  }
+  .min-pay,
+  .min-pay:not(:disabled) {
+    background: none;
+    border-color: #111;
+    color: #111;
+  }
+  .min-thumb {
+    background: #fff;
+  }
+  /* Printed pages cannot be clicked: show external and contact destinations. */
+  /* The mail link already prints its address; work rows use ::after as the
+     stretched click target, so both are excluded. */
+  .min-band a[href^="http"]:not(.min-work-copy a)::after,
+  .min-band a[href^="mailto:"]:not(.min-mail)::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    overflow-wrap: anywhere;
+  }
+  .min-work-copy a::after {
+    content: none;
   }
   .min-ticker,
   .min-index-strip,
@@ -1277,9 +1325,11 @@ header.hive-header::after {
     min-height: 0;
     padding-top: 0;
   }
-  .min-section {
+  .min-section,
+  .min-band.min-section {
     content-visibility: visible;
     contain: none;
+    contain-intrinsic-block-size: none;
   }
   .min-cta {
     color: #111;

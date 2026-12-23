@@ -8,7 +8,10 @@ test("offscreen rendering preserves find, focus, section geometry, anchors and p
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/", { waitUntil: "networkidle" });
   const contained = page.locator(sections);
-  await expect(contained).toHaveCount(6);
+  // Seven below-the-fold bands (focus, nyc-live, splita, work, writing, story,
+  // contact); the hero is above the fold and stays uncontained. The wow rebuild
+  // replaced the old six-section layout, so the count is updated, not the intent.
+  await expect(contained).toHaveCount(7);
   expect(await contained.first().evaluate((node) => getComputedStyle(node).contentVisibility)).toBe(
     "auto",
   );

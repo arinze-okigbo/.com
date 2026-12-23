@@ -222,7 +222,7 @@ export default function Home() {
       </section>
 
       {/* 2. Paper editorial: masthead, statement, numbered index */}
-      <section className="min-band min-b-paper min-reveal" aria-label="Focus" id="focus">
+      <section className="min-band min-section min-b-paper min-reveal" aria-label="Focus" id="focus">
         <div className="min-in min-band-pad">
           <div className="min-masthead min-mono">
             <span>Arinze Okigbo</span>
@@ -248,7 +248,7 @@ export default function Home() {
 
       {/* 3. Apple-light nyc-live product section */}
       <section
-        className="min-band min-b-light min-product min-reveal"
+        className="min-band min-section min-b-light min-product min-reveal"
         aria-label="nyc-live"
         id="nyc-live"
       >
@@ -284,7 +284,7 @@ export default function Home() {
 
       {/* 4. Black Splita playable commit demo */}
       <section
-        className="min-band min-b-stage min-demo min-reveal"
+        className="min-band min-section min-b-stage min-demo min-reveal"
         aria-label="Splita commit demo"
         id="splita"
       >
@@ -359,7 +359,7 @@ export default function Home() {
       </section>
 
       {/* 5. Selected work: motion index rows */}
-      <section className="min-band min-b-paper min-reveal" aria-label="Selected work" id="work">
+      <section className="min-band min-section min-b-paper min-reveal" aria-label="Selected work" id="work">
         <div className="min-in min-band-pad">
           <p className="min-label min-mono">04 / Selected work</p>
           <ul className="min-work">
@@ -393,7 +393,7 @@ export default function Home() {
 
       {/* 6. Writing */}
       <section
-        className="min-band min-b-paper min-band-ruled min-reveal"
+        className="min-band min-section min-b-paper min-band-ruled min-reveal"
         aria-label="Writing"
         id="writing"
       >
@@ -416,7 +416,7 @@ export default function Home() {
       </section>
 
       {/* 7. Story + contact, back on black */}
-      <section className="min-band min-b-stage min-reveal" aria-label="Story" id="story">
+      <section className="min-band min-section min-b-stage min-reveal" aria-label="Story" id="story">
         <div className="min-in min-band-pad min-story-grid">
           <div>
             <p className="min-label min-mono">06 / Story</p>
@@ -449,7 +449,7 @@ export default function Home() {
       </section>
 
       <section
-        className="min-band min-b-stage min-band-ruled min-contact min-reveal"
+        className="min-band min-section min-b-stage min-band-ruled min-contact min-reveal"
         id="contact"
         aria-label="Contact"
       >
