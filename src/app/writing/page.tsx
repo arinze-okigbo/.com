@@ -25,7 +25,7 @@ export default async function WritingPage() {
       <MinSection label="01 / Essays">
         <WritingIndex articles={articles} />
         <p className="min-note">
-          Also on <a href="https://arinzeokigbo.substack.com">Substack ↗</a> and <a href="/feed.xml">RSS ↗</a>.
+          Also on <a href="https://arinzeokigbo.substack.com">Substack</a> and <a href="/feed.xml">RSS</a>.
         </p>
       </MinSection>
     </MinPage>

@@ -6,10 +6,10 @@ export default function NotFound() {
     <MinPage label="404" title="Not here." intro="That page does not exist. Everything current is linked below.">
       <MinSection label="01 / Go to">
         <p className="min-links">
-          <IntentLink href="/">Home ↗</IntentLink>
-          <IntentLink href="/projects">Projects ↗</IntentLink>
-          <IntentLink href="/writing">Writing ↗</IntentLink>
-          <IntentLink href="/contact">Contact ↗</IntentLink>
+          <IntentLink href="/">Home</IntentLink>
+          <IntentLink href="/projects">Projects</IntentLink>
+          <IntentLink href="/writing">Writing</IntentLink>
+          <IntentLink href="/contact">Contact</IntentLink>
         </p>
       </MinSection>
     </MinPage>

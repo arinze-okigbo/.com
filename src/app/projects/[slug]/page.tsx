@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: Props) {
       intro={project.description}
     >
       {IMAGES[slug] ? (
-        <MinSection label="01 / Evidence">
+        <MinSection label="Evidence">
           <figure className="min-figure">
             <Image src={IMAGES[slug].src} alt={IMAGES[slug].alt} width={960} height={600} />
             <figcaption>{project.name}: {project.description}</figcaption>
@@ -59,16 +59,16 @@ export default async function ProjectPage({ params }: Props) {
           <p className="min-links"><a href={IMAGES[slug].src}>View full-size image</a></p>
         </MinSection>
       ) : null}
-      <MinSection label="01 / Problem">
+      <MinSection label="Problem" heading="The problem.">
         <div className="min-prose"><p>{project.problem}</p></div>
       </MinSection>
-      <MinSection label="02 / Build">
+      <MinSection label="Build" heading="The build.">
         <div className="min-prose"><p>{project.build}</p><p>{project.lesson}</p></div>
         <p className="min-note">{project.stack.join(" · ")}</p>
         <p className="min-links">
-          {extra ? <a href={extra.href}>{extra.label} ↗</a> : null}
+          {extra ? <a href={extra.href}>{extra.label}</a> : null}
           <a href={project.url}>Learn More</a>
-          <IntentLink href="/projects">All projects ↗</IntentLink>
+          <IntentLink href="/projects">All projects</IntentLink>
         </p>
         {slug === "scanner" ? (
           <div role="region" aria-label="Actual scanner output" className="min-prose">

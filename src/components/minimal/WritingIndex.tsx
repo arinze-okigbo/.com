@@ -5,6 +5,18 @@ import { IntentLink } from "@/components/hive/IntentLink";
 
 type Article = { slug: string; title: string; subtitle: string; date: string };
 
+const words = (s: string) => new Set(s.toLowerCase().replace(/['’]/g, "").match(/[a-z0-9]+/g) ?? []);
+
+/** A subtitle that only restates the title adds a second copy of the same line. */
+function restatesTitle(title: string, subtitle: string) {
+  const t = words(title);
+  const s = words(subtitle);
+  if (!s.size) return true;
+  let shared = 0;
+  s.forEach((w) => t.has(w) && shared++);
+  return shared / Math.min(t.size, s.size) >= 0.8;
+}
+
 export function WritingIndex({ articles }: { articles: Article[] }) {
   const [query, setQuery] = useState("");
   const visible = articles.filter((a) =>
@@ -46,10 +58,9 @@ export function WritingIndex({ articles }: { articles: Article[] }) {
               </span>
               <span>
                 <strong>{a.title}</strong>
-                <p>{a.subtitle}</p>
+                {restatesTitle(a.title, a.subtitle) ? null : <p>{a.subtitle}</p>}
                 <IntentLink href={`/writing/${a.slug}`} className="essay-link">
-                  Read ↗
-                </IntentLink>
+                  Read                </IntentLink>
               </span>
             </li>
           ))}

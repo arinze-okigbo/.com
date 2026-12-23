@@ -42,7 +42,7 @@ export default function WorkPage() {
                 <strong>{org}</strong>
                 <em>{role}</em>
                 <p>{line}</p>
-                {href ? <a href={href}>{link} ↗</a> : null}
+                {href ? <a href={href}>{link}</a> : null}
               </span>
             </li>
           ))}
