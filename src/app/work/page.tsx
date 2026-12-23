@@ -31,30 +31,28 @@ const VISUALS: Record<
   { src: string; alt: string; caption: string; kind: "logo" | "shot"; zoom?: number; position?: string }
 > = {
   Splita: {
-    src: "/brand/splita-supplied.jpg",
-    alt: "Splita logo: a teal S mark beside the word Splita, the commit-first group payments company co-founded by Arinze Okigbo",
-    caption: "Splita",
-    kind: "logo",
-    zoom: 1.45,
+    src: "/experience/splita-linkedin.jpg",
+    alt: "Splita pitch cover: the Splita logo, the line Everyone commits before anyone pays, and a phone showing a Birthday Lunch group where all three participants have authorized their share",
+    caption: "Splita pitch cover",
+    kind: "shot",
   },
   Cyera: {
-    src: "/brand/cyera.svg",
-    alt: "Cyera logo mark, the data security company where Arinze Okigbo works in the Office of the CISO",
-    caption: "Cyera",
-    kind: "logo",
+    src: "/experience/cyera-linkedin.jpg",
+    alt: "Cyera summer internship graphic reading Proud to have completed my Cyera Summer Internship, Class of 2026, with the Cyera logo",
+    caption: "Cyera summer internship",
+    kind: "shot",
   },
   NYU: {
-    src: "/portrait.webp",
-    alt: "Portrait of Arinze Okigbo, a New York University computer science student in New York City",
-    caption: "New York City",
-    kind: "shot",
-    position: "50% 18%",
+    src: "/experience/nyu-logo.png",
+    alt: "NYU short logo",
+    caption: "NYU",
+    kind: "logo",
   },
   "Queralt Inc.": {
-    src: "/brand/queralt.png",
-    alt: "Queralt Inc. logo, the digital identity and authentication company where Arinze Okigbo was a cybersecurity researcher",
-    caption: "Queralt Inc.",
-    kind: "logo",
+    src: "/experience/queralt-linkedin.jpg",
+    alt: "Group photo of seven people standing in front of a Senegalese ministry of communication and telecommunications wall, from Arinze Okigbo's previous role at Queralt Inc.",
+    caption: "Queralt Inc., previous role",
+    kind: "shot",
   },
 };
 
