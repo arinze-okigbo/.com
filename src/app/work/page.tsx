@@ -49,10 +49,10 @@ const VISUALS: Record<
     kind: "logo",
   },
   "Queralt Inc.": {
-    src: "/experience/queralt-linkedin.jpg",
-    alt: "Group photo of seven people standing in front of a Senegalese ministry of communication and telecommunications wall, from Arinze Okigbo's previous role at Queralt Inc.",
+    src: "/brand/queralt.png",
+    alt: "Queralt Inc. logo",
     caption: "Queralt Inc., previous role",
-    kind: "shot",
+    kind: "logo",
   },
 };
 
