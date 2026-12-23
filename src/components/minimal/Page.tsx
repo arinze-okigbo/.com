@@ -1,22 +1,27 @@
 import type { ReactNode } from "react";
 import { IntentLink } from "@/components/hive/IntentLink";
+import { JsonLd, breadcrumbLd, type Crumb } from "@/components/seo/JsonLd";
 
 /** Shared subpage shell: same light Apple system as home. */
 export function MinPage({
   label,
   title,
   intro,
+  crumbs,
   children,
 }: {
   label: string;
   title: string;
   intro: string;
+  /** Trail after Home; emits BreadcrumbList JSON-LD when present. */
+  crumbs?: Crumb[];
   children: ReactNode;
 }) {
   // The label only earns its line when it adds context the title lacks.
   const showLabel = label.replace(/[.\s]/g, "").toLowerCase() !== title.replace(/[.\s]/g, "").toLowerCase();
   return (
     <div className="min">
+      {crumbs?.length ? <JsonLd data={breadcrumbLd(crumbs)} /> : null}
       <section className="min-page-head" aria-label={title}>
         {showLabel ? <p className="min-label">{label}</p> : null}
         <h1 className="min-page-title">{title}</h1>

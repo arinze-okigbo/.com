@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { IntentLink } from "@/components/hive/IntentLink";
+import { GlassPhoto } from "@/components/glass/GlassPhoto";
 import { NYC_LIVE_LABEL, NYC_LIVE_URL } from "@/content/links";
 
 const PILLARS = [
@@ -32,7 +33,10 @@ const WORK = [
     role: "Co-founder and CEO",
     line: "Commit-first group payments. Everyone approves their share before the merchant is paid. Splita never holds funds.",
     img: "/brand/splita-supplied.jpg",
-    alt: "Splita logo",
+    kind: "logo",
+    zoom: 1.45,
+    alt: "Splita logo: a teal S mark beside the word Splita, the group payments company co-founded by Arinze Okigbo",
+    caption: "Splita",
     href: "https://splita.co",
     link: "splita.co",
   },
@@ -42,7 +46,22 @@ const WORK = [
     role: "GRC and Security Engineering Intern, Office of the CISO",
     line: "Agentic security and GRC engineering: vendor risk, identity, and control systems for AI agents.",
     img: "/brand/cyera.svg",
-    alt: "Cyera logo",
+    kind: "logo",
+    alt: "Cyera logo mark, the data security company where Arinze Okigbo works in the Office of the CISO",
+    caption: "Cyera",
+    href: "/work",
+    link: "Work history",
+  },
+  {
+    year: "2028",
+    name: "NYU",
+    role: "Computer Science, Class of 2028",
+    line: "Transferred from Trinity College. Coursework alongside building Splita and security engineering at Cyera.",
+    img: "/portrait.webp",
+    kind: "shot",
+    position: "50% 18%",
+    alt: "Arinze Okigbo, a New York University computer science student, pictured in New York City",
+    caption: "New York City",
     href: "/work",
     link: "Work history",
   },
@@ -52,7 +71,9 @@ const WORK = [
     role: "Open source",
     line: "An MCP server that gives agents live New York City data: cameras, subway, Citi Bike, 311, weather, with provenance on every answer.",
     img: "/projects/nyc-live/dashboard-dark.jpg",
-    alt: "nyc-live dashboard screenshot",
+    kind: "shot",
+    alt: "nyc-live dashboard screenshot: a dark live map of New York City with subway, Citi Bike and camera layers",
+    caption: "nyc-live",
     href: NYC_LIVE_URL,
     link: NYC_LIVE_LABEL,
   },
@@ -62,7 +83,9 @@ const WORK = [
     role: "Cybersecurity Researcher and Software Development Intern",
     line: "Browser-native authentication: FIDO2, PKI, and Microsoft Entra ID. Government-level digital identity work in Senegal and Nigeria.",
     img: "/brand/queralt.png",
-    alt: "Queralt logo",
+    kind: "logo",
+    alt: "Queralt Inc. logo, the digital identity company where Arinze Okigbo was a cybersecurity researcher",
+    caption: "Queralt Inc.",
     href: "/work",
     link: "Work history",
   },
@@ -72,7 +95,9 @@ const WORK = [
     role: "Builder",
     line: "A live globe of what is moving overhead, built to be played with.",
     img: "/project-media/skyview-globe.jpg",
-    alt: "SkyView globe screenshot",
+    kind: "shot",
+    alt: "SkyView screenshot: a 3D globe showing live aircraft moving overhead",
+    caption: "SkyView",
     href: "/projects",
     link: "All projects",
   },
@@ -133,17 +158,21 @@ export default function Home() {
       {/* 1. Hero: who, what, proof. Light, centered, product frame below. */}
       <section className="min-hero" aria-label="Introduction">
         <div className="min-in min-hero-copy">
-          <p className="min-id">
-            <Image
-              src="/portrait.webp"
-              alt="Portrait of Arinze Okigbo"
-              width={88}
-              height={88}
-              sizes="44px"
-              priority
-            />
-            <span>Arinze Okigbo</span>
-          </p>
+          <div className="min-id">
+            <span className="min-portrait-ring">
+              <Image
+                src="/portrait.webp"
+                alt="Portrait of Arinze Okigbo"
+                width={216}
+                height={216}
+                sizes="(min-width: 768px) 108px, 84px"
+              />
+            </span>
+            <p className="min-id-text">
+              <span className="min-id-name">Arinze Okigbo</span>
+              <span className="min-id-place">New York City</span>
+            </p>
+          </div>
           <h1 className="min-h1">
             <Line>AI, cybersecurity,</Line> <Line delay={90}>entrepreneurship.</Line>
           </h1>
@@ -158,6 +187,16 @@ export default function Home() {
               <strong>NYU</strong> Computer Science 2028
             </li>
           </ul>
+          <p className="min-trust">
+            I&rsquo;m a founder and student in New York City. I build systems people have to trust,
+            and I would rather show you the working thing than describe it.
+          </p>
+          <p className="min-route-caption min-mono">
+            <span>Nigeria</span>
+            <span aria-hidden="true">&rarr;</span>
+            <span className="sr-only"> to </span>
+            <span>New York City</span>
+          </p>
           <p className="min-hero-action">
             <a className="min-cta" href={NYC_LIVE_URL}>
               Open nyc-live
@@ -299,9 +338,15 @@ export default function Home() {
                     </IntentLink>
                   )}
                 </span>
-                <span className={`min-thumb${w.img.endsWith(".jpg") ? "" : " is-logo"}`}>
-                  <Image src={w.img} alt={w.alt} width={640} height={400} />
-                </span>
+                <GlassPhoto
+                  src={w.img}
+                  alt={w.alt}
+                  caption={w.caption}
+                  kind={w.kind}
+                  zoom={"zoom" in w ? w.zoom : undefined}
+                  position={"position" in w ? w.position : undefined}
+                  sizes="(min-width: 961px) 416px, (min-width: 480px) 448px, 94vw"
+                />
               </li>
             ))}
           </ul>
@@ -378,7 +423,7 @@ export default function Home() {
             <a href="https://www.linkedin.com/in/arinzeokigbo">LinkedIn</a>
             <a href="https://github.com/arinze-okigbo">GitHub</a>
             <a href="https://arinzeokigbo.substack.com">Substack</a>
-            <a href="https://www.instagram.com/arinze.okigbo">Instagram</a>
+            <a href="https://x.com/ArinzeOkigbo">X</a>
             <IntentLink href="/contact">Contact</IntentLink>
           </p>
         </div>

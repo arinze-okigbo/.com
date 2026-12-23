@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { IntentLink } from "@/components/hive/IntentLink";
 import { MinPage, MinSection } from "@/components/minimal/Page";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description: "Projects by Arinze Okigbo: Splita, nyc-live, SkyView, and browser-native identity research.",
-  alternates: { canonical: "https://arinzeokigbo.com/projects" },
-  openGraph: { title: "Projects | Arinze Okigbo", images: ["/api/og?title=Projects"] },
-  twitter: { card: "summary_large_image", images: ["/api/og?title=Projects"] },
-};
+  path: "/projects",
+});
 
 const PROJECTS = [
   ["Company", "Splita", "Commit-first group payments", "Everyone commits before anyone pays.", "/brand/splita-supplied.jpg", "Splita logo", "/projects/splita"],
@@ -28,7 +27,7 @@ const MORE = [
 
 export default function ProjectsPage() {
   return (
-    <MinPage label="Projects" title="Projects." intro="Things I have built and run. Mini projects live under nyclive.arinzeokigbo.com.">
+    <MinPage crumbs={[{ name: "Projects", path: "/projects" }]} label="Projects" title="Projects." intro="Things I have built and run. Mini projects live under nyclive.arinzeokigbo.com.">
       <MinSection label="Selected">
         <ul className="min-tiles">
           {PROJECTS.map(([year, name, role, line, img, alt, href]) => (
@@ -43,7 +42,13 @@ export default function ProjectsPage() {
                 </IntentLink>
               </span>
               <span className={`min-thumb${img.endsWith(".jpg") ? "" : " is-logo"}`}>
-                <Image src={img} alt={alt} width={960} height={600} />
+                <Image
+                  src={img}
+                  alt={alt}
+                  width={960}
+                  height={600}
+                  sizes="(min-width: 961px) 600px, 94vw"
+                />
               </span>
             </li>
           ))}

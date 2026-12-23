@@ -3,6 +3,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Image from "next/image";
 import { IntentLink } from "@/components/hive/IntentLink";
 import { MinPage, MinSection } from "@/components/minimal/Page";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ORIGIN, pageMetadata } from "@/lib/seo/page-metadata";
 import { projects } from "@/content/editorial";
 import { NYC_LIVE_LABEL, NYC_LIVE_URL } from "@/content/links";
 
@@ -30,11 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return { title: "Project not found" };
-  return {
+  return pageMetadata({
     title: project.name,
     description: project.description,
-    openGraph: { images: [`/api/og?title=${encodeURIComponent(project?.name ?? slug)}`] }, alternates: { canonical: `https://arinzeokigbo.com/projects/${slug}` },
-  };
+    path: `/projects/${slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -44,12 +46,47 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
   const extra = EXTRA[slug];
   const previous = slug === "browser-authentication";
+  const url = `${ORIGIN}/projects/${slug}`;
+  const projectLd: Record<string, unknown> =
+    slug === "nyc-live"
+      ? {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "@id": `${url}#software`,
+          name: "nyc-live",
+          alternateName: project.name,
+          description:
+            "Open-source MCP server and map dashboard that gives people and AI agents live New York City data: cameras, subway, Citi Bike, 311 and weather.",
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Web",
+          url: NYC_LIVE_URL,
+          mainEntityOfPage: url,
+          codeRepository: project.source,
+          author: { "@id": `${ORIGIN}/#person` },
+          inLanguage: "en-US",
+        }
+      : {
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          "@id": `${url}#work`,
+          name: project.name,
+          description: project.description,
+          url,
+          mainEntityOfPage: url,
+          creator: { "@id": `${ORIGIN}/#person` },
+          inLanguage: "en-US",
+        };
   return (
     <MinPage
+      crumbs={[
+        { name: "Projects", path: "/projects" },
+        { name: project.name, path: `/projects/${slug}` },
+      ]}
       label={previous ? "Project / Previous research" : "Project"}
       title={`${project.name}.`}
       intro={project.description}
     >
+      <JsonLd data={projectLd} />
       {IMAGES[slug] ? (
         <MinSection label="Evidence">
           <figure className="min-figure">

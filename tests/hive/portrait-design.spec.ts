@@ -17,9 +17,9 @@ for (const route of ["/", "/about"]) {
     expect(box).not.toBeNull();
     const viewport = page.viewportSize()!;
     if (route === "/") {
-      // B Apple Light home: a small round portrait beside the name, fixed geometry.
-      expect(box!.width).toBeGreaterThanOrEqual(40);
-      expect(box!.width).toBeLessThanOrEqual(56);
+      // B Apple Light glass home: a round portrait in a glass ring above the name.
+      expect(box!.width).toBeGreaterThanOrEqual(64);
+      expect(box!.width).toBeLessThanOrEqual(120);
       expect(Math.abs(box!.width - box!.height)).toBeLessThan(1);
       await expect(page.locator(".min-id")).toContainText("Arinze Okigbo");
       expect(box!.y).toBeLessThan(viewport.height - 80);
@@ -71,7 +71,7 @@ test("portrait and primary navigation remain available without JavaScript", asyn
   }
 });
 
-test("portrait is a small static round photograph by the name, not a tilting avatar", async ({
+test("portrait is a static round photograph in a glass ring, not a tilting avatar", async ({
   page,
   isMobile,
 }) => {
@@ -81,7 +81,7 @@ test("portrait is a small static round photograph by the name, not a tilting ava
   await expect(image).toBeVisible();
   const box = await image.boundingBox();
   expect(box).not.toBeNull();
-  // B Apple Light contract: a 44px circle (square box, 50% radius), no frame, no tilt.
+  // Glass home contract: a round portrait (square box, 50% radius) in a static ring, no tilt.
   expect(Math.abs(box!.height - box!.width)).toBeLessThan(1);
   const style = await image.evaluate((el) => {
     const s = getComputedStyle(el);

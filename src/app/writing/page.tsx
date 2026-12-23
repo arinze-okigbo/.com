@@ -3,14 +3,13 @@ import { WritingIndex } from "@/components/minimal/WritingIndex";
 import { MinPage, MinSection } from "@/components/minimal/Page";
 import { getPublishedPosts } from "@/content/writing/posts";
 import { getHiveContent } from "@/lib/hive/feeds";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Writing",
   description: "Writing by Arinze Okigbo on AI agents and control, cybersecurity and digital identity, and building companies.",
-  alternates: { canonical: "https://arinzeokigbo.com/writing" },
-  openGraph: { title: "Writing | Arinze Okigbo", images: ["/api/og?title=Writing"] },
-  twitter: { card: "summary_large_image", images: ["/api/og?title=Writing"] },
-};
+  path: "/writing",
+});
 
 export default async function WritingPage() {
   const { substack } = await getHiveContent();
@@ -21,7 +20,7 @@ export default async function WritingPage() {
       .map((post) => ({ slug: post.slug, title: post.frontmatter.title, subtitle: post.frontmatter.description, date: post.frontmatter.date })),
   ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   return (
-    <MinPage label="Writing" title="Writing." intro="AI agents and control, cybersecurity and digital identity, building companies.">
+    <MinPage crumbs={[{ name: "Writing", path: "/writing" }]} label="Writing" title="Writing." intro="AI agents and control, cybersecurity and digital identity, building companies.">
       <MinSection label="01 / Essays">
         <WritingIndex articles={articles} />
         <p className="min-note">

@@ -45,7 +45,7 @@ test("experience logos load beside their company names", async ({ page }) => {
   await page.goto("/work");
   for (const company of ["Splita", "Cyera", "Queralt Inc.", "TechBuzz"]) {
     const entry = page.locator(".min-rows li").filter({ hasText: company }).first();
-    const logo = entry.locator(".company-logo img");
+    const logo = entry.locator(".company-logo img, .glass-photo img").first();
     await logo.scrollIntoViewIfNeeded();
     await expect(logo).toBeVisible();
     await expect

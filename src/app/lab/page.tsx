@@ -3,14 +3,13 @@ import { IntentLink } from "@/components/hive/IntentLink";
 import { ProofLabMount } from "@/components/hive/ProofLabMount";
 import { MinPage, MinSection } from "@/components/minimal/Page";
 import { NYC_LIVE_LABEL, NYC_LIVE_URL } from "@/content/links";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Lab",
   description: "Playable demos: commit-first payments, live NYC data for agents, and passkey authentication.",
-  alternates: { canonical: "https://arinzeokigbo.com/lab" },
-  openGraph: { title: "Lab | Arinze Okigbo", images: ["/api/og?title=Lab"] },
-  twitter: { card: "summary_large_image", images: ["/api/og?title=Lab"] },
-};
+  path: "/lab",
+});
 
 const DEMOS = [
   ["Playable", "Commit before anyone pays", "Splita in ten seconds", "Four people commit, then payment releases. On the home page.", "/", "Run it"],
@@ -20,7 +19,7 @@ const DEMOS = [
 
 export default function LabPage() {
   return (
-    <MinPage label="Lab" title="Lab." intro="Small things you can operate, not just read about.">
+    <MinPage crumbs={[{ name: "Lab", path: "/lab" }]} label="Lab" title="Lab." intro="Small things you can operate, not just read about.">
       <MinSection label="01 / Demos">
         <ul className="min-rows">
           {DEMOS.map(([year, name, role, line, href, link]) => (
