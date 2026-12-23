@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
+    // AVIF first: the hero frame is a dark dashboard screenshot that compresses
+    // far smaller than WebP, shortening the LCP resource download.
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",

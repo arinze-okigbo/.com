@@ -308,7 +308,9 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .min-hero .min-mask > span {
-    animation: min-rise 1s var(--ease) var(--d, 0ms) both;
+    /* The H1 is the LCP text candidate; it only counts as painted while inside
+       the mask clip, so keep the rise short. Same motion, same end state. */
+    animation: min-rise 0.6s var(--ease) var(--d, 0ms) both;
   }
   .min-id,
   .min-roles,
