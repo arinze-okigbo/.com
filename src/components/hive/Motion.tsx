@@ -114,7 +114,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
           right: 0,
           height: 2,
           zIndex: 100,
-          background: "var(--accent, #a7f4ce)",
+          background: "var(--accent, #60a5fa)",
           transformOrigin: "left",
           transform: "scaleX(0)",
           pointerEvents: "none",

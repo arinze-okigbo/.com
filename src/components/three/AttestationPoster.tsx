@@ -31,7 +31,7 @@ import { buildLattice, buildSignatureTraces } from "./lattice/seed";
  * therefore near-invisible itself, which is how the 1.44:1 failure reached the
  * accessibility path. It now renders the §3.7 field ramp as five
  * `<radialGradient>` bands, each a core-plus-halo two-stop **whose outermost
- * stop is `#d1a95400`** (A8.1, `--glow-far`), screen-blended over a
+ * stop is `#60a5fa00`** (A8.1, `--glow-far`), screen-blended over a
  * `--field-ink` stage so overlapping halos reinforce exactly as the additive
  * emitters do on the GPU. Dark in both themes (A8.2).
  *
@@ -52,7 +52,7 @@ const MAX_RADIUS = 26;
 const HEAT_CEILING = 1.35;
 
 /** A8.1 / docs/04 §2.8 `--glow-far`. Every gold glow fades to exactly this. */
-const GLOW_FAR = "#d1a95400";
+const GLOW_FAR = "#60a5fa00";
 
 const TOKENS = paletteFallbackHexes();
 

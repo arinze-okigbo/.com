@@ -93,7 +93,7 @@ describe("A8.1 — emitted, never filled", () => {
 
   it("gives the poster's every gold glow an outer stop of --glow-far", () => {
     const source = readModuleSource("AttestationPoster.tsx");
-    expect(source).toContain('#d1a95400"');
+    expect(source).toContain('#60a5fa00"');
   });
 });
 

@@ -77,8 +77,8 @@ export default function HeroScene({ className }: { className?: string }) {
       >
         <defs>
           <radialGradient id="orbital-fallback">
-            <stop stopColor="var(--accent, #a7f4ce)" stopOpacity=".2" />
-            <stop offset="1" stopColor="var(--accent, #a7f4ce)" stopOpacity="0" />
+            <stop stopColor="var(--accent, #60a5fa)" stopOpacity=".2" />
+            <stop offset="1" stopColor="var(--accent, #60a5fa)" stopOpacity="0" />
           </radialGradient>
         </defs>
         <circle cx="300" cy="300" r="210" fill="url(#orbital-fallback)" />
@@ -91,7 +91,7 @@ export default function HeroScene({ className }: { className?: string }) {
             ry={46 + i * 4}
             transform={`rotate(${i * 11.25} 300 300)`}
             fill="none"
-            stroke="var(--accent, #a7f4ce)"
+            stroke="var(--accent, #60a5fa)"
             strokeOpacity={0.18 + (i % 4) * 0.12}
             strokeWidth=".8"
           />
@@ -100,9 +100,9 @@ export default function HeroScene({ className }: { className?: string }) {
           cx="300"
           cy="300"
           r="45"
-          fill="var(--accent, #a7f4ce)"
+          fill="var(--accent, #60a5fa)"
           fillOpacity=".08"
-          stroke="var(--accent, #a7f4ce)"
+          stroke="var(--accent, #60a5fa)"
           strokeOpacity=".5"
         />
       </svg>

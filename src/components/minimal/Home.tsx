@@ -229,6 +229,9 @@ export default function Home() {
           <IntentLink href="/projects" className="min-action-primary">
             Explore my work ↗
           </IntentLink>
+          <a href={NYC_LIVE_URL} className="min-action">
+            <span className="min-dot is-filled" aria-hidden="true" /> nyc-live, live ↗
+          </a>
           <IntentLink href="/about" className="min-action">
             A bit about me ↗
           </IntentLink>
@@ -431,7 +434,7 @@ export default function Home() {
           <IntentLink href="/contact">Contact ↗</IntentLink>
         </p>
         <p className="min-colophon">
-          Hand-built. No analytics, no cookies. Hollow means pending, filled green means committed.
+          Hand-built. No analytics, no cookies. Hollow means pending, filled blue means committed.
         </p>
       </section>
     </div>

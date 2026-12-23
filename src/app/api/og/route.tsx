@@ -39,7 +39,7 @@ export async function GET(request: Request) {
           }}
         >
           {title}
-          <span style={{ color: "#c2f6bd" }}>
+          <span style={{ color: "#60a5fa" }}>
             <Icon name="arrow-up-right" size={64} style={{ display: "flex" }} />
           </span>
         </div>
@@ -53,7 +53,7 @@ export async function GET(request: Request) {
           }}
         >
           <span>arinzeokigbo.com</span>
-          <span style={{ color: "#c2f6bd" }}>AI, cybersecurity, entrepreneurship.</span>
+          <span style={{ color: "#60a5fa" }}>AI, cybersecurity, entrepreneurship.</span>
         </div>
       </div>
     ),
