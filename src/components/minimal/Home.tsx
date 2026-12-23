@@ -5,12 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { IntentLink } from "@/components/hive/IntentLink";
 import { NYC_LIVE_LABEL, NYC_LIVE_URL } from "@/content/links";
 
-const STATUSES = [
-  "Splita: raising pre-seed",
-  "Cyera: Office of the CISO",
-  "NYU Computer Science, Class of 2028",
-];
-
 const PILLARS = [
   {
     name: "AI",
@@ -57,7 +51,7 @@ const WORK = [
     name: "nyc-live",
     role: "Open source",
     line: "An MCP server that gives agents live New York City data: cameras, subway, Citi Bike, 311, weather, with provenance on every answer.",
-    img: "/projects/nyc-live/local-dashboard.jpg",
+    img: "/projects/nyc-live/dashboard-dark.jpg",
     alt: "nyc-live dashboard screenshot",
     href: NYC_LIVE_URL,
     link: NYC_LIVE_LABEL,
@@ -84,75 +78,10 @@ const WORK = [
   },
 ] as const;
 
-function useNow() {
-  const [now, setNow] = useState("");
-  useEffect(() => {
-    const tick = () =>
-      setNow(
-        new Intl.DateTimeFormat("en-US", {
-          hour: "numeric",
-          minute: "2-digit",
-          timeZone: "America/New_York",
-        }).format(new Date()) + " ET, New York",
-      );
-    tick();
-    const id = setInterval(tick, 30000);
-    return () => clearInterval(id);
-  }, []);
-  return now;
-}
-
 export default function Home() {
-  const [status, setStatus] = useState(0);
-  const [pillar, setPillar] = useState(1);
   const [committed, setCommitted] = useState<boolean[]>([false, false, false, false]);
   const [paid, setPaid] = useState(false);
-  const now = useNow();
   const rootRef = useRef<HTMLDivElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
-
-  const resetPortrait = () => {
-    const node = portraitRef.current;
-    if (!node) return;
-    node.removeAttribute("data-portrait-active");
-    node.style.removeProperty("--portrait-x");
-    node.style.removeProperty("--portrait-y");
-  };
-  const onPortraitMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const node = portraitRef.current;
-    if (!node || event.pointerType !== "mouse") return;
-    if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const bounds = node.getBoundingClientRect();
-    node.setAttribute("data-portrait-active", "true");
-    node.style.setProperty(
-      "--portrait-x",
-      String(Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2))),
-    );
-    node.style.setProperty(
-      "--portrait-y",
-      String(Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2))),
-    );
-  };
-
-  useEffect(() => {
-    if (typeof window.matchMedia !== "function") return;
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => {
-      if (query.matches) resetPortrait();
-    };
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
-
-  useEffect(() => {
-    if (
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const id = setInterval(() => setStatus((s) => (s + 1) % STATUSES.length), 3200);
-    return () => clearInterval(id);
-  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -191,98 +120,85 @@ export default function Home() {
   return (
     <div className="min" ref={rootRef}>
       <section className="min-hero" aria-label="Introduction">
-        <span className="min-commit-layer" aria-hidden="true">
-          COMMIT
-        </span>
-        <p className="min-status" aria-live="polite">
-          <span className="min-dot is-filled" aria-hidden="true" />
-          {now ? `${now} · ` : ""}
-          {STATUSES[status]}
-        </p>
-        <div
-          className="min-portrait-frame"
-          data-portrait-frame
-          ref={portraitRef}
-          onPointerMove={onPortraitMove}
-          onPointerLeave={resetPortrait}
-        >
+        <div className="min-hero-rail">
           <Image
-            className="min-portrait"
+            className="min-portrait-rect"
             src="/portrait.webp"
             alt="Portrait of Arinze Okigbo"
-            width={160}
-            height={160}
+            width={360}
+            height={450}
             priority
           />
+          <p className="min-hero-name">Arinze Okigbo</p>
+          <p className="min-hero-meta">New York City</p>
+          <ul className="min-hero-roles">
+            <li>
+              <span>Splita</span>
+              <span>Co-founder and CEO</span>
+            </li>
+            <li>
+              <span>Cyera</span>
+              <span>Office of the CISO</span>
+            </li>
+            <li>
+              <span>NYU</span>
+              <span>Computer Science, 2028</span>
+            </li>
+          </ul>
         </div>
-        <h1 className="min-name">
-          <span>ARINZE</span>
-          <span className="min-name-outline">
-            OKIGBO<span className="min-period">.</span>
-          </span>
-        </h1>
-        <p className="min-thesis">
-          I work on AI, cybersecurity, and entrepreneurship. Control before capability. Commit
-          before anyone pays.
-        </p>
-        <div className="hero-actions">
-          <IntentLink href="/projects" className="min-action-primary">
-            Explore my work ↗
-          </IntentLink>
-          <a href={NYC_LIVE_URL} className="min-action">
-            <span className="min-dot is-filled" aria-hidden="true" /> nyc-live, live ↗
-          </a>
-          <IntentLink href="/about" className="min-action">
-            A bit about me ↗
-          </IntentLink>
+        <div className="min-hero-main">
+          <h1 className="min-headline">I build systems people have to trust.</h1>
+          <p className="min-thesis">
+            AI agents, cybersecurity, and entrepreneurship. I co-founded Splita, where everyone
+            commits before anyone pays. I do security engineering in the Office of the CISO at
+            Cyera, and I study computer science at NYU.
+          </p>
+          <p className="min-hero-action">
+            <a className="min-cta" href={NYC_LIVE_URL}>
+              Open nyc-live <span aria-hidden="true">↗</span>
+            </a>
+            <IntentLink className="min-quiet-link" href="/projects">
+              Selected work
+            </IntentLink>
+          </p>
+          <figure className="min-hero-figure">
+            <a href={NYC_LIVE_URL} aria-label="Open nyc-live, live NYC data for people and agents">
+              <Image
+                src="/projects/nyc-live/dashboard-dark.jpg"
+                alt="nyc-live dashboard: a live map of New York City with subway, Citi Bike, camera, and alert layers"
+                width={1680}
+                height={940}
+                priority
+              />
+            </a>
+            <figcaption>
+              <span>
+                <strong>nyc-live.</strong> Live New York City data for people and AI agents:
+                subway, Citi Bike, cameras, 311, weather, with provenance on every answer.
+              </span>
+              <span className="min-figure-link">nyclive.arinzeokigbo.com ↗</span>
+            </figcaption>
+          </figure>
         </div>
-        <div className="min-cells">
-          <div>
-            <strong>Splita</strong>
-            <span>Co-founder and CEO</span>
-          </div>
-          <div>
-            <strong>Cyera</strong>
-            <span>Office of the CISO</span>
-          </div>
-          <div>
-            <strong>NYU</strong>
-            <span>Computer Science, 2028</span>
-          </div>
-        </div>
-        <p className="min-scroll" aria-hidden="true">
-          Scroll
-        </p>
       </section>
 
       <section className="min-section min-reveal" aria-label="Focus">
         <p className="min-label">
-          <span className="min-dot is-filled" aria-hidden="true" /> 01 / Focus
+          01 / Focus
         </p>
-        <div className="min-pillars" role="group" aria-label="Three focus areas">
-          {PILLARS.map((p, i) => (
-            <button
-              key={p.name}
-              type="button"
-              aria-pressed={pillar === i}
-              className={pillar === i ? "is-active" : ""}
-              onClick={() => setPillar(i)}
-              onMouseEnter={() => setPillar(i)}
-              onFocus={() => setPillar(i)}
-            >
-              <span className={`min-ring${pillar === i ? " is-filled" : ""}`} aria-hidden="true" />
-              {p.name}
-            </button>
+        <ul className="min-focus">
+          {PILLARS.map((p) => (
+            <li key={p.name}>
+              <h3>{p.name}</h3>
+              <p>{p.proof}</p>
+            </li>
           ))}
-        </div>
-        <p className="min-proof" aria-live="polite">
-          {PILLARS[pillar].proof}
-        </p>
+        </ul>
       </section>
 
       <section className="min-section min-reveal" aria-label="Splita commit demo">
         <p className="min-label">
-          <span className="min-dot is-filled" aria-hidden="true" /> 02 / The idea, playable
+          02 / The idea, playable
         </p>
         <h2 className="min-h2">Everyone commits before anyone pays.</h2>
         <div className="min-card">
@@ -348,7 +264,7 @@ export default function Home() {
 
       <section className="min-section min-reveal" aria-label="Selected work">
         <p className="min-label">
-          <span className="min-dot is-filled" aria-hidden="true" /> 03 / Selected work
+          03 / Selected work
         </p>
         <ul className="min-work">
           {WORK.map((w) => (
@@ -379,7 +295,7 @@ export default function Home() {
 
       <section className="min-section min-reveal" aria-label="Writing">
         <p className="min-label">
-          <span className="min-dot is-filled" aria-hidden="true" /> 04 / Writing
+          04 / Writing
         </p>
         <a
           className="min-feature"
@@ -398,7 +314,7 @@ export default function Home() {
 
       <section className="min-section min-reveal" aria-label="Story">
         <p className="min-label">
-          <span className="min-dot is-filled" aria-hidden="true" /> 05 / Story
+          05 / Story
         </p>
         <div className="min-story">
           <p>
@@ -422,7 +338,7 @@ export default function Home() {
 
       <section className="min-section min-reveal min-contact" id="contact" aria-label="Contact">
         <p className="min-label">
-          <span className="min-dot is-filled" aria-hidden="true" /> 06 / Contact
+          06 / Contact
         </p>
         <h2 className="min-h2">Build something worth committing to.</h2>
         <p className="min-links">

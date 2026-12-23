@@ -6,7 +6,15 @@ describe("minimalist home", () => {
   afterEach(cleanup);
   it("states current roles and keeps Queralt previous only", () => {
     render(<Home />);
-    expect(screen.getByRole("heading", { name: /ARINZE/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "I build systems people have to trust." }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Arinze Okigbo")).toBeInTheDocument();
+    const nycLiveLinks = screen.getAllByRole("link", { name: /Open nyc-live/i });
+    expect(nycLiveLinks.length).toBeGreaterThanOrEqual(2);
+    nycLiveLinks.forEach((link) =>
+      expect(link).toHaveAttribute("href", "https://nyclive.arinzeokigbo.com"),
+    );
     expect(screen.getAllByText("Co-founder and CEO").length).toBeGreaterThan(0);
     expect(screen.getByText("Previous role")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Live dashboard/i })).toHaveAttribute(

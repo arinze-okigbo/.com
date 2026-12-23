@@ -27,8 +27,8 @@ test("initial streamed content stays immediate and route changes still animate",
           .calls,
     );
   expect(await calls()).toBe(0);
-  await page.locator('main a[href="/about"]').first().click();
-  await expect(page).toHaveURL(/\/about$/);
+  await page.locator('main a[href="/projects"]').first().click();
+  await expect(page).toHaveURL(/\/projects$/);
   await expect(page.locator("main h1")).toBeVisible();
   await expect.poll(calls).toBeGreaterThan(0);
   expect(errors).toEqual([]);

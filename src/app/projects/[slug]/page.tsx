@@ -16,7 +16,7 @@ const EXTRA: Record<string, { href: string; label: string }> = {
 const IMAGES: Record<string, { src: string; alt: string }> = {
   splita: { src: "/brand/splita-supplied.jpg", alt: "Splita" },
   skyview: { src: "/project-media/skyview-globe.jpg", alt: "SkyView globe" },
-  "nyc-live": { src: "/projects/nyc-live/local-dashboard.jpg", alt: "nyc-live dashboard" },
+  "nyc-live": { src: "/projects/nyc-live/dashboard-dark.jpg", alt: "nyc-live dashboard" },
   "campus-bookshelf": { src: "/project-media/campus-bookshelf.png", alt: "Campus Bookshelf" },
   "homework-chatbot": { src: "/projects/homework-chatbot/repository.png", alt: "Homework Chatbot repository" },
   "browser-authentication": { src: "/brand/queralt.png", alt: "Queralt" },
