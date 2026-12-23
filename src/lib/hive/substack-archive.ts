@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { articleSchema, articleImageUrl, type Article } from "./schemas";
-import { articleBlocks } from "./normalize";
+import { articleBlocks, fixKnownTypos } from "./normalize";
 const origin = "https://arinzeokigbo.substack.com";
 const slug = z.string().regex(/^[a-z0-9-]+$/);
 const sourcePost = z.object({
@@ -46,7 +46,7 @@ export function publicArticle(html: string): { article: Article; previous: strin
     article: articleSchema.parse({
       slug: post.slug,
       title: post.title,
-      subtitle: post.subtitle ?? "",
+      subtitle: fixKnownTypos(post.subtitle ?? ""),
       url: post.canonical_url,
       date: post.post_date,
       cover: articleImageUrl.safeParse(post.cover_image).success ? post.cover_image : null,

@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 const DEMOS = [
   ["Playable", "Commit before anyone pays", "Splita in ten seconds", "Four people commit, then payment releases. On the home page.", "/", "Run it"],
-  ["Open source", "nyc-live", "NYC data for agents", "Cameras, subway, Citi Bike, 311, and weather with provenance on every answer.", NYC_LIVE_URL, NYC_LIVE_LABEL],
+  ["Live platform", "nyc-live", "NYC data for agents", "35 live feeds, Ask NYC, and a public MCP server, with timestamps and sources on every answer.", NYC_LIVE_URL, NYC_LIVE_LABEL],
   ["Previous research", "Passkeys", "FIDO2 and WebAuthn", "Browser-native authentication research from Queralt Inc., a previous role.", "/projects/browser-authentication", "Read the project"],
 ] as const;
 

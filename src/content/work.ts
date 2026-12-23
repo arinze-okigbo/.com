@@ -42,10 +42,10 @@ const WORK_INTRO_BY_COUNT: Readonly<Record<number, string>> = {
 export const workEntries: readonly WorkEntryContent[] = [
   {
     id: "splita",
-    artifact: "Splita — group payments collected up front",
+    artifact: "Splita — commit-first group payments",
     href: "https://splita.co",
     // [R11] 12 words. Verbatim mechanism from `[00 §2/L54]`.
-    mechanism: "Each user pays their share first; the platform pays vendors in full.",
+    mechanism: "Everyone commits to their share before anyone pays; Splita never holds funds.",
     contribution: [
       // [R16]. `[00 §2/L54]`, converted to first person.
       //

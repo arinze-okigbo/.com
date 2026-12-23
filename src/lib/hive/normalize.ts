@@ -39,6 +39,11 @@ function plain(nodes: HtmlNode[]): string {
     )
     .join("");
 }
+/** Corrects known typos in upstream Substack metadata so a refresh cannot reintroduce them. */
+export function fixKnownTypos(value: string) {
+  return value.replace(/Vangaurd/g, "Vanguard");
+}
+
 function text(html: string) {
   return plain(parseFragment(html).childNodes).replace(/\s+/g, " ").trim();
 }
@@ -153,7 +158,7 @@ export function normalizeSubstack(xml: string, fetchedAt = new Date().toISOStrin
       return {
         slug: new URL(url).pathname.split("/").filter(Boolean).at(-1),
         title: text(String(row.title)),
-        subtitle: text(String(row.description ?? "")),
+        subtitle: fixKnownTypos(text(String(row.description ?? ""))),
         url,
         date: new Date(String(row.pubDate)).toISOString(),
         cover:

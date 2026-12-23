@@ -46,7 +46,7 @@ export const heroCredentials: readonly TextSegment[] = [
  */
 export const heroArtifacts: readonly NamedLink[] = [
   {
-    label: "Splita — group payments collected up front",
+    label: "Splita — commit-first group payments",
     href: "https://splita.co",
   },
   {

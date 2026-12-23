@@ -6,7 +6,16 @@ import { MinPage, MinSection } from "@/components/minimal/Page";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ORIGIN, pageMetadata } from "@/lib/seo/page-metadata";
 import { projects } from "@/content/editorial";
-import { NYC_LIVE_LABEL, NYC_LIVE_URL } from "@/content/links";
+import {
+  NYC_LIVE_DESCRIPTION,
+  NYC_LIVE_ENDPOINTS_URL,
+  NYC_LIVE_LABEL,
+  NYC_LIVE_MCP_URL,
+  NYC_LIVE_METHODOLOGY_URL,
+  NYC_LIVE_PROMPT_URL,
+  NYC_LIVE_TITLE,
+  NYC_LIVE_URL,
+} from "@/content/links";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,6 +41,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return { title: "Project not found" };
+  if (slug === "nyc-live") {
+    // The title is an exact string, so it bypasses the "| Arinze Okigbo" template.
+    const base = pageMetadata({ title: NYC_LIVE_TITLE, description: NYC_LIVE_DESCRIPTION, path: `/projects/${slug}` });
+    return {
+      ...base,
+      title: { absolute: NYC_LIVE_TITLE },
+      openGraph: { ...base.openGraph, title: NYC_LIVE_TITLE },
+      twitter: { ...base.twitter, title: NYC_LIVE_TITLE },
+    };
+  }
   return pageMetadata({
     title: project.name,
     description: project.description,
@@ -55,13 +74,12 @@ export default async function ProjectPage({ params }: Props) {
           "@id": `${url}#software`,
           name: "nyc-live",
           alternateName: project.name,
-          description:
-            "Open-source MCP server and map dashboard that gives people and AI agents live New York City data: cameras, subway, Citi Bike, 311 and weather.",
+          description: NYC_LIVE_DESCRIPTION,
           applicationCategory: "DeveloperApplication",
           operatingSystem: "Web",
           url: NYC_LIVE_URL,
           mainEntityOfPage: url,
-          codeRepository: project.source,
+          sameAs: [NYC_LIVE_METHODOLOGY_URL],
           author: { "@id": `${ORIGIN}/#person` },
           inLanguage: "en-US",
         }
@@ -107,6 +125,30 @@ export default async function ProjectPage({ params }: Props) {
           <a href={project.url}>Learn More</a>
           <IntentLink href="/projects">All projects</IntentLink>
         </p>
+        {slug === "nyc-live" ? (
+          <>
+            <div role="region" aria-label="What nyc-live does" className="min-prose">
+              <p>
+                35 live feeds feed one map dashboard. Ask NYC is multi-turn, so follow-up questions keep their context, and
+                Use my location answers for where you are. For AI agents, nyc-live serves live markdown and JSON endpoints, a
+                copy-paste prompt, and a public MCP server.
+              </p>
+            </div>
+            <div role="region" aria-label="Honest status" className="min-prose">
+              <p>
+                Typically 34 of the 35 feeds are fresh at any moment. DOT traffic speeds have been withheld since December 11
+                rather than shown stale. Crowd density is a sampled estimate, not a headcount. The platform runs on one small
+                VM and uses no paid APIs.
+              </p>
+            </div>
+            <p className="min-links">
+              <a href={NYC_LIVE_PROMPT_URL}>Prompt for any AI</a>
+              <a href={NYC_LIVE_ENDPOINTS_URL}>Live endpoints (markdown and JSON)</a>
+              <a href={NYC_LIVE_MCP_URL}>Public MCP server</a>
+              <a href={NYC_LIVE_METHODOLOGY_URL}>Methodology</a>
+            </p>
+          </>
+        ) : null}
         {slug === "scanner" ? (
           <div role="region" aria-label="Actual scanner output" className="min-prose">
             <p>Scanner input and output, as committed.</p>
