@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const PROJECTS = [
   ["Company", "Splita", "Commit-first group payments", "Everyone commits before anyone pays.", "/brand/splita-supplied.jpg", "Splita logo", "/projects/splita"],
-  ["Open source", "nyc-live", "Live NYC data for agents", "MCP server over cameras, subway, Citi Bike, 311, and weather, with provenance on every answer.", "/projects/nyc-live/local-dashboard.jpg", "nyc-live dashboard", "/projects/nyc-live"],
+  ["Open source", "nyc-live", "Live NYC data for agents", "MCP server over cameras, subway, Citi Bike, 311, and weather, with provenance on every answer.", "/projects/nyc-live/dashboard-dark.jpg", "nyc-live dashboard", "/projects/nyc-live"],
   ["Project", "SkyView", "Live globe", "What is moving overhead, layered on one globe.", "/project-media/skyview-globe.jpg", "SkyView globe", "/projects/skyview"],
   ["Previous research", "Browser-native identity", "FIDO2, PKI, Entra ID", "Passwordless authentication across the browser boundary, at Queralt Inc.", "/brand/queralt.png", "Queralt logo", "/projects/browser-authentication"],
 ] as const;

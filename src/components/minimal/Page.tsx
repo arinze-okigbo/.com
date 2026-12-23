@@ -17,7 +17,7 @@ export function MinPage({
     <div className="min">
       <section className="min-page-head" aria-label={title}>
         <p className="min-label">
-          <span className="min-dot is-filled" aria-hidden="true" /> {label}
+          {label}
         </p>
         <h1 className="min-page-title">{title}</h1>
         <p className="min-page-intro">{intro}</p>
@@ -48,7 +48,7 @@ export function MinSection({
   return (
     <section className="min-section" aria-label={heading ?? label}>
       <p className="min-label">
-        <span className="min-dot is-filled" aria-hidden="true" /> {label}
+        {label}
       </p>
       {heading ? <h2 className="min-h2">{heading}</h2> : null}
       {children}

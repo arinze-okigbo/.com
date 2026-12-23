@@ -23,8 +23,8 @@ export default function AboutPage() {
           className="min-portrait min-portrait-about"
           src="/portrait.webp"
           alt="Portrait of Arinze Okigbo"
-          width={160}
-          height={160}
+          width={416}
+          height={520}
           priority
         />
       </div>

@@ -60,33 +60,19 @@ test("portrait and primary navigation remain available without JavaScript", asyn
   }
 });
 
-test("portrait responds to pointer movement and resets when reduced motion is enabled", async ({
+test("portrait is a static rectangular photograph, not a tilting avatar", async ({
   page,
   isMobile,
 }) => {
-  test.skip(isMobile, "Pointer depth is reserved for a fine hover pointer.");
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+  test.skip(isMobile, "Desktop composition check.");
   await page.goto("/", { waitUntil: "networkidle" });
-  const frame = page.locator("[data-portrait-frame]").first();
-  await expect(frame).toBeVisible();
-  const box = await frame.boundingBox();
-  await page.mouse.move(box!.x + box!.width * 0.8, box!.y + box!.height * 0.25);
-  await expect(frame).toHaveAttribute("data-portrait-active", "true");
-  await expect
-    .poll(() =>
-      frame.evaluate((element) =>
-        Math.abs(Number((element as HTMLElement).style.getPropertyValue("--portrait-x"))),
-      ),
-    )
-    .toBeGreaterThan(0);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(frame).not.toHaveAttribute("data-portrait-active", "true");
-  await expect
-    .poll(() =>
-      frame.evaluate((element) => (element as HTMLElement).style.getPropertyValue("--portrait-x")),
-    )
-    .toBe("");
   const image = page.getByRole("img", { name: "Portrait of Arinze Okigbo", exact: true }).first();
   await expect(image).toBeVisible();
+  const box = await image.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.height).toBeGreaterThan(box!.width);
+  const radius = await image.evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
+  expect(parseFloat(radius)).toBeLessThan(20);
+  await expect(page.locator("[data-portrait-frame]")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

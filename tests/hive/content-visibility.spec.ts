@@ -15,13 +15,13 @@ test("offscreen rendering preserves find, focus, section geometry, anchors and p
   // Browser find-in-page and focus must activate content without application code.
   expect(
     await page.evaluate(() =>
-      (window as unknown as { find: (text: string) => boolean }).find("Everyone commits"),
+      (window as unknown as { find: (text: string) => boolean }).find("Pay stays locked until all four commit"),
     ),
   ).toBe(true);
   expect(await page.evaluate(() => window.getSelection()?.toString())).toContain(
-    "Everyone commits",
+    "Pay stays locked until all four commit",
   );
-  const about = page.locator('.hero-actions a[href="/about"]');
+  const about = page.locator('.min-hero-action a[href="/projects"]');
   await about.focus();
   await expect(about).toBeFocused();
   await expect(about).toBeInViewport();
