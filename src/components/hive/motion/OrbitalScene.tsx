@@ -97,14 +97,14 @@ function Sculpture() {
       </mesh>
       <mesh>
         <icosahedronGeometry args={[0.73, 1]} />
-        <meshBasicMaterial color="#b9f6d3" wireframe transparent opacity={0.17} />
+        <meshBasicMaterial color="#93c5fd" wireframe transparent opacity={0.17} />
       </mesh>
       <points ref={cloud}>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[particles, 3]} />
         </bufferGeometry>
         <pointsMaterial
-          color="#b9f6d3"
+          color="#93c5fd"
           size={0.018}
           sizeAttenuation
           transparent

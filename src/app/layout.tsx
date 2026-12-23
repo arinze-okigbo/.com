@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import "@/components/minimal/minimal.css";
@@ -8,17 +8,22 @@ import { Header } from "@/components/hive/Header";
 import { Footer } from "@/components/hive/Footer";
 import { PageTransition } from "@/components/hive/Interactions";
 import { MotionProvider } from "@/components/hive/Motion";
-const geist = Geist({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-archivo",
   display: "swap",
   preload: true,
 });
-const instrument = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-inter",
+  display: "swap",
+  preload: true,
+});
+const plexMono = IBM_Plex_Mono({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-plex-mono",
   display: "swap",
   preload: false,
 });
@@ -45,14 +50,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0c0b" },
-    { media: "(prefers-color-scheme: light)", color: "#f3f4ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0e14" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f7fb" },
   ],
 };
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
-    <html lang="en" className={`${geist.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${inter.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
         <script
           nonce={nonce}

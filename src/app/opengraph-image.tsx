@@ -34,12 +34,12 @@ export default function Image() {
           <span>Arinze</span>
           <div style={{ display: "flex" }}>
             Okigbo
-            <span style={{ color: "#c2f6bd" }}>
+            <span style={{ color: "#60a5fa" }}>
               <Icon name="arrow-up-right" size={64} style={{ display: "flex" }} />
             </span>
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 24, color: "#c2f6bd" }}>
+        <div style={{ display: "flex", fontSize: 24, color: "#60a5fa" }}>
           Security. Identity. AI. / arinzeokigbo.com
         </div>
       </div>

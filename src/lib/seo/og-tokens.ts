@@ -23,8 +23,8 @@ export const OG_COLORS = {
   foregroundSecondary: "#A8A8A8",
   /** `--color-foreground-muted` */
   foregroundMuted: "#8A8A8A",
-  /** `--color-accent` — brand gold, unchanged */
-  accent: "#D1A954",
+  /** `--color-accent` — electric blue, Dec 22 house accent */
+  accent: "#60A5FA",
   /**
    * `--color-border` (`#FFFFFF1F` composited over `--color-background`).
    * 10 + (255 - 10) * (0x1F / 255) = 39.8 -> 0x28. The previous `#2A2A2A`

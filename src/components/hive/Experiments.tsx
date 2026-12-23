@@ -83,7 +83,7 @@ export function SpringLab() {
           cy="150"
           r="30"
           fill="none"
-          stroke="var(--accent, #a7f4ce)"
+          stroke="var(--accent, #60a5fa)"
           strokeDasharray="2 5"
           opacity=".4"
         />
@@ -93,11 +93,11 @@ export function SpringLab() {
           y1="150"
           x2="120"
           y2="150"
-          stroke="var(--accent, #a7f4ce)"
+          stroke="var(--accent, #60a5fa)"
           strokeWidth="1"
           opacity=".5"
         />
-        <circle ref={orb} cx="120" cy="150" r="19" fill="var(--accent, #a7f4ce)" />
+        <circle ref={orb} cx="120" cy="150" r="19" fill="var(--accent, #60a5fa)" />
         <circle cx="60" cy="150" r="4" fill="currentColor" opacity=".5" />
         <text x="24" y="30" fill="currentColor" opacity=".5" fontSize="10" fontFamily="monospace">
           F = −kx − cv
@@ -106,7 +106,7 @@ export function SpringLab() {
           ref={trail}
           d="M40 245 L440 245"
           fill="none"
-          stroke="var(--accent, #a7f4ce)"
+          stroke="var(--accent, #60a5fa)"
           strokeWidth="1"
           opacity=".45"
         />
