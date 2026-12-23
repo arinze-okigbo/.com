@@ -27,6 +27,23 @@ describe("minimalist home", () => {
     expect(dashboardLinks.some((link) => link.getAttribute("href") === "https://nyclive.arinzeokigbo.com")).toBe(true);
   });
 
+  it("links the verified social profiles, with X in place of the retired one", () => {
+    render(<Home />);
+    expect(screen.getByRole("link", { name: "X" })).toHaveAttribute(
+      "href",
+      "https://x.com/ArinzeOkigbo",
+    );
+    for (const name of ["LinkedIn", "GitHub", "Substack"])
+      expect(screen.getByRole("link", { name })).toBeInTheDocument();
+    expect(document.body.innerHTML).not.toMatch(new RegExp(["insta", "gram"].join(""), "i"));
+  });
+
+  it("introduces the person: place, route, and a first-person line", () => {
+    render(<Home />);
+    expect(screen.getAllByText("New York City").length).toBeGreaterThan(0);
+    expect(screen.getByText(/I build systems people have to trust, and I would rather/)).toBeInTheDocument();
+  });
+
   it("locks Pay until all four commit, then pays once", () => {
     render(<Home />);
     const pay = screen.getByRole("button", { name: /Pay stays locked/i });

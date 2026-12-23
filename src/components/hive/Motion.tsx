@@ -3,7 +3,7 @@ import { useReducedMotion } from "./motion/preferences";
 
 import "./motion/interactions.css";
 
-import { useEffect, useRef, type ReactNode, type MouseEvent, type CSSProperties } from "react";
+import { useEffect, useRef, type ReactNode, type CSSProperties } from "react";
 import { createPointerSpring, stepSnappy } from "./motion/native-spring";
 import { usePathname } from "next/navigation";
 
@@ -13,20 +13,13 @@ export const bouncy = { type: "spring" as const, stiffness: 200, damping: 12 };
 export function MotionProvider({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion();
   const pathname = usePathname();
-  const progress = useRef<HTMLDivElement>(null);
-  const cursor = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let disposed = false;
     let destroy: (() => void) | undefined;
     let scrollFrame = 0;
     const updateScroll = () => {
       scrollFrame = 0;
-      const position = scrollY;
-      // At the top, progress is known without asking the browser to lay out the page.
-      const range = position > 0 ? document.documentElement.scrollHeight - innerHeight : 0;
-      if (progress.current)
-        progress.current.style.transform = `scaleX(${range > 0 ? position / range : 0})`;
-      document.documentElement.dataset.scrolled = String(position > 32);
+      document.documentElement.dataset.scrolled = String(scrollY > 32);
     };
     const scheduleScroll = () => {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
@@ -78,68 +71,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       removeEventListener("keydown", onScrollIntent);
     };
   }, [reduced, pathname]);
-  useEffect(() => {
-    if (reduced || !matchMedia("(pointer: fine)").matches) return;
-    const el = cursor.current;
-    if (!el) return;
-    const move = (event: PointerEvent) => {
-      el.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`;
-      el.style.opacity = "1";
-      const target =
-        event.target instanceof Element
-          ? event.target.closest("[data-hive-cursor],a,button")
-          : null;
-      el.dataset.state = target?.getAttribute("data-hive-cursor") || (target ? "link" : "default");
-    };
-    const leave = () => {
-      el.style.opacity = "0";
-    };
-    document.addEventListener("pointermove", move, { passive: true });
-    document.documentElement.addEventListener("pointerleave", leave);
-    return () => {
-      document.removeEventListener("pointermove", move);
-      document.documentElement.removeEventListener("pointerleave", leave);
-    };
-  }, [reduced]);
-  return (
-    <>
-      <div
-        ref={progress}
-        className="hive-scroll-progress"
-        aria-hidden="true"
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: 2,
-          zIndex: 100,
-          background: "var(--accent, #60a5fa)",
-          transformOrigin: "left",
-          transform: "scaleX(0)",
-          pointerEvents: "none",
-        }}
-      />
-      {children}
-      {!reduced && (
-        <div
-          ref={cursor}
-          className="hive-cursor"
-          aria-hidden="true"
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            pointerEvents: "none",
-            zIndex: 110,
-            opacity: 0,
-          }}
-        >
-          <span />
-        </div>
-      )}
-    </>
-  );
+  // The custom cursor and scroll-progress bar were removed in the Apple Light
+  // direction: native pointer and the scrollbar already say this.
+  return <>{children}</>;
 }
 
 /** Native keyframes sample the same k=200, c=12 spring, avoiding a React
@@ -296,29 +230,6 @@ function usePointerSpring<T extends HTMLElement>(kind: "magnetic" | "tilt") {
     if (reduced && ref.current) ref.current.style.transform = "none";
   }, [reduced]);
   return { ref, set };
-}
-
-export function Magnetic({ children, className }: { children: ReactNode; className?: string }) {
-  const { ref, set } = usePointerSpring<HTMLSpanElement>("magnetic");
-  const move = (event: MouseEvent<HTMLSpanElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    set(
-      (event.clientX - rect.left - rect.width / 2) * 0.14,
-      (event.clientY - rect.top - rect.height / 2) * 0.14,
-    );
-  };
-  return (
-    <span
-      ref={ref}
-      className={className}
-      style={{ display: "inline-flex" }}
-      onMouseMove={move}
-      onMouseLeave={() => set(0, 0)}
-      data-hive-cursor="magnetic"
-    >
-      {children}
-    </span>
-  );
 }
 
 export function TiltCard({ children, className }: { children: ReactNode; className?: string }) {

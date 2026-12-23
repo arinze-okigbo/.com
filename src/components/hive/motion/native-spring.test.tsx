@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { createPointerSpring, stepSnappy } from "./native-spring";
-import { Magnetic, TiltCard } from "../Motion";
+import { TiltCard } from "../Motion";
 
 vi.mock("./interactions.css", () => ({}));
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
@@ -94,13 +94,8 @@ describe("native interaction springs", () => {
       "matchMedia",
       vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
     );
-    const { getByText } = render(
-      <>
-        <Magnetic>Navigation</Magnetic>
-        <TiltCard>Project</TiltCard>
-      </>,
-    );
-    for (const label of ["Navigation", "Project"]) {
+    const { getByText } = render(<TiltCard>Project</TiltCard>);
+    for (const label of ["Project"]) {
       const element = getByText(label);
       fireEvent.mouseMove(element, { clientX: 80, clientY: 40 });
       fireEvent.mouseLeave(element);

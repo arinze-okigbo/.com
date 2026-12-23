@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { MinPage, MinSection } from "@/components/minimal/Page";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
     "Arinze Okigbo: co-founder and CEO of Splita, security engineering at Cyera, computer science at NYU Class of 2028. AI, cybersecurity, entrepreneurship.",
-  alternates: { canonical: "https://arinzeokigbo.com/about" },
-  openGraph: { title: "About | Arinze Okigbo", images: ["/api/og?title=About"] },
-  twitter: { card: "summary_large_image", images: ["/api/og?title=About"] },
-};
+  path: "/about",
+  type: "profile",
+});
 
 export default function AboutPage() {
   return (
     <MinPage
+      crumbs={[{ name: "About", path: "/about" }]}
       label="About"
       title="Arinze Okigbo."
       intro="I work on AI, cybersecurity, and entrepreneurship. Control before capability. Commit before anyone pays."

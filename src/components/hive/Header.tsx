@@ -4,7 +4,6 @@ import { Icon } from "./Icon";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { getFocusableElements } from "@/lib/a11y/focusable";
-import { Magnetic } from "./Motion";
 import { ThemeToggle } from "./Interactions";
 import "./header-navigation.css";
 
@@ -136,11 +135,9 @@ function Navigation({ pathname }: { pathname: string }) {
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map(([label, href]) => (
-            <Magnetic key={href}>
-              <Link href={href} aria-current={currentSection(pathname, href)}>
-                {label}
-              </Link>
-            </Magnetic>
+            <Link key={href} href={href} aria-current={currentSection(pathname, href)}>
+              {label}
+            </Link>
           ))}
         </nav>
         <div className="header-actions">

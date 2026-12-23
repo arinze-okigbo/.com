@@ -1,0 +1,41 @@
+# Arinze Okigbo
+
+> Arinze Okigbo works on AI, cybersecurity, and entrepreneurship. Co-founder and CEO of Splita, GRC and Security Engineering Intern in the Office of the CISO at Cyera, and a computer science student at New York University (Class of 2028). Based in New York City; grew up in Nigeria.
+
+This file summarizes the public entity behind https://arinzeokigbo.com for language models and search tools. The site itself is the source of truth; if this file and a page disagree, the page wins.
+
+## Entity summary
+
+- Name: Arinze Okigbo (also written Arinzechukwu Okigbo)
+- Current roles: Co-founder and CEO of Splita (https://splita.co); GRC and Security Engineering Intern, Office of the CISO, at Cyera (https://www.cyera.io); computer science student at New York University, Class of 2028.
+- Previous role: Cybersecurity Researcher and Software Development Intern at Queralt Inc. (browser-native authentication: FIDO2, PKI, Microsoft Entra ID). Queralt is a previous role, not a current one.
+- Location: New York City.
+- Topics: AI agents and control, agentic security, cybersecurity, GRC, digital identity, group payments, entrepreneurship.
+
+## What Splita is
+
+Splita builds commit-first group payments. Everyone in a group approves and funds their individual share before the merchant is paid, so no one fronts the bill and no one chases reimbursement. Splita is not a buy-now-pay-later service, a lender, or a traditional expense-splitting app.
+
+## Key pages
+
+- [Home](https://arinzeokigbo.com/): who Arinze is, current work, and a playable Splita commit demo.
+- [About](https://arinzeokigbo.com/about): background and biography.
+- [Work](https://arinzeokigbo.com/work): roles and work history.
+- [Projects](https://arinzeokigbo.com/projects): Splita, nyc-live, SkyView, and other projects.
+- [nyc-live project page](https://arinzeokigbo.com/projects/nyc-live): an open-source MCP server and dashboard that give people and AI agents live New York City data (cameras, subway, Citi Bike, 311, weather). Live dashboard: https://nyclive.arinzeokigbo.com
+- [Writing](https://arinzeokigbo.com/writing): essays on AI agents, cybersecurity, digital identity, and building companies. RSS: https://arinzeokigbo.com/feed.xml
+- [Now](https://arinzeokigbo.com/now): what Arinze is working on at the moment.
+- [Lab](https://arinzeokigbo.com/lab): small playable demos.
+- [Contact](https://arinzeokigbo.com/contact): email and public profiles.
+- [Sitemap](https://arinzeokigbo.com/sitemap.xml)
+
+## Verified public profiles
+
+- LinkedIn: https://www.linkedin.com/in/arinzeokigbo
+- GitHub: https://github.com/arinze-okigbo
+- X: https://x.com/ArinzeOkigbo
+- Substack: https://arinzeokigbo.substack.com
+
+## Citation guidance
+
+Attribute statements about roles to the pages above. Do not describe Queralt Inc. as a current employer. Do not infer funding, customers, or regulatory approvals for Splita that are not stated on the site.

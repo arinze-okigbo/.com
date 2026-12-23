@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { MinPage, MinSection } from "@/components/minimal/Page";
+import { GlassPhoto } from "@/components/glass/GlassPhoto";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Work",
   description:
     "Work history: Splita co-founder and CEO, Cyera security engineering, NYU computer science. Queralt Inc. is a previous role.",
-  alternates: { canonical: "https://arinzeokigbo.com/work" },
-  openGraph: { title: "Work | Arinze Okigbo", images: ["/api/og?title=Work"] },
-  twitter: { card: "summary_large_image", images: ["/api/og?title=Work"] },
-};
+  path: "/work",
+});
 
 const ROLES = [
   ["2024 to now", "Splita", "Co-founder and CEO", "Commit-first group payments. Everyone approves their share before the merchant is paid. Splita never holds funds. Raising pre-seed.", "https://splita.co", "splita.co"],
@@ -21,15 +21,46 @@ const ROLES = [
 ] as const;
 
 const LOGOS: Record<string, string> = {
-  Splita: "/brand/splita-supplied.jpg",
-  Cyera: "/brand/cyera.svg",
-  "Queralt Inc.": "/brand/queralt.png",
   TechBuzz: "/brand/techbuzz.jpeg",
+};
+
+/** One curated visual per experience. Existing assets only: nothing is stock,
+ *  generated or invented, and each caption says exactly what the picture is. */
+const VISUALS: Record<
+  string,
+  { src: string; alt: string; caption: string; kind: "logo" | "shot"; zoom?: number; position?: string }
+> = {
+  Splita: {
+    src: "/brand/splita-supplied.jpg",
+    alt: "Splita logo: a teal S mark beside the word Splita, the commit-first group payments company co-founded by Arinze Okigbo",
+    caption: "Splita",
+    kind: "logo",
+    zoom: 1.45,
+  },
+  Cyera: {
+    src: "/brand/cyera.svg",
+    alt: "Cyera logo mark, the data security company where Arinze Okigbo works in the Office of the CISO",
+    caption: "Cyera",
+    kind: "logo",
+  },
+  NYU: {
+    src: "/portrait.webp",
+    alt: "Portrait of Arinze Okigbo, a New York University computer science student in New York City",
+    caption: "New York City",
+    kind: "shot",
+    position: "50% 18%",
+  },
+  "Queralt Inc.": {
+    src: "/brand/queralt.png",
+    alt: "Queralt Inc. logo, the digital identity and authentication company where Arinze Okigbo was a cybersecurity researcher",
+    caption: "Queralt Inc.",
+    kind: "logo",
+  },
 };
 
 export default function WorkPage() {
   return (
-    <MinPage label="Work" title="Work." intro="Splita, Cyera, and NYU now. Queralt before that.">
+    <MinPage crumbs={[{ name: "Work", path: "/work" }]} label="Work" title="Work." intro="Splita, Cyera, and NYU now. Queralt before that.">
       <MinSection label="01 / Roles">
         <ul className="min-rows">
           {ROLES.map(([year, org, role, line, href, link]) => (
@@ -44,6 +75,12 @@ export default function WorkPage() {
                 <p>{line}</p>
                 {href ? <a href={href}>{link}</a> : null}
               </span>
+              {VISUALS[org] ? (
+                <GlassPhoto
+                  {...VISUALS[org]}
+                  sizes="(min-width: 1100px) 288px, (min-width: 721px) 30vw, 88vw"
+                />
+              ) : null}
             </li>
           ))}
         </ul>

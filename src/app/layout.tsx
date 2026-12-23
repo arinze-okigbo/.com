@@ -4,15 +4,19 @@ import { Archivo, IBM_Plex_Mono, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import "@/components/minimal/minimal.css";
+import "@/components/minimal/glass.css";
 import { Header } from "@/components/hive/Header";
 import { Footer } from "@/components/hive/Footer";
 import { PageTransition } from "@/components/hive/Interactions";
+import { GlassPointer } from "@/components/glass/GlassPointer";
 import { MotionProvider } from "@/components/hive/Motion";
 const archivo = Archivo({
   subsets: ["latin"],
   variable: "--font-archivo",
   display: "swap",
-  preload: true,
+  // Legacy CSS still names Archivo, but every route now sets --font-display to
+  // Inter. Declared without a preload so it never competes with the LCP font.
+  preload: false,
 });
 const inter = Inter({
   subsets: ["latin"],
@@ -36,9 +40,44 @@ export const metadata: Metadata = {
   },
   description:
     "Arinze Okigbo works on AI, cybersecurity, and entrepreneurship. Co-founder and CEO of Splita, security engineering at Cyera, computer science at NYU, Class of 2028.",
+  applicationName: "Arinze Okigbo",
+  keywords: [
+    "Arinze Okigbo",
+    "Splita",
+    "Cyera",
+    "AI agents",
+    "agentic security",
+    "cybersecurity",
+    "GRC",
+    "digital identity",
+    "group payments",
+    "nyc-live",
+    "NYU computer science",
+    "New York City",
+  ],
+  authors: [{ name: "Arinze Okigbo", url: "https://arinzeokigbo.com/about" }],
+  creator: "Arinze Okigbo",
+  publisher: "Arinze Okigbo",
+  category: "technology",
+  formatDetection: { email: false, address: false, telephone: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
-  openGraph: { type: "website", siteName: "Arinze Okigbo", locale: "en_US" },
-  twitter: { card: "summary_large_image" },
+  openGraph: {
+    type: "website",
+    siteName: "Arinze Okigbo",
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image", site: "@ArinzeOkigbo", creator: "@ArinzeOkigbo" },
   icons: {
     icon: [
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -49,7 +88,11 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = {
   colorScheme: "light dark",
-  themeColor: "#f5f5f7",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
+  viewportFit: "cover",
 };
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
@@ -74,6 +117,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <PageTransition>{children}</PageTransition>
           </main>
           <Footer />
+          <GlassPointer />
         </MotionProvider>
       </body>
     </html>

@@ -223,6 +223,14 @@
   margin: 0 auto;
   text-wrap: balance;
 }
+@media (max-width: 520px) {
+  .min .min-h1 {
+    /* "entrepreneurship." is the longest word; size to the viewport so it
+       fits inside the page padding on narrow phones. Desktop is unchanged. */
+    font-size: clamp(1.75rem, 9vw, 2.4rem);
+    letter-spacing: -0.04em;
+  }
+}
 .min-roles {
   list-style: none;
   display: flex;
