@@ -1,10 +1,10 @@
 {
   "url": "https://arinzeokigbo.com/",
-  "auditedAt": "2026-12-23T04:07:53.625Z",
-  "commitSha": "76a6ed0ee070baa8adef13523a01a64109ba3659",
+  "auditedAt": "2026-12-23T04:27:40.335Z",
+  "commitSha": "6986c624037946a0869e4a0be455d27e752799fb",
   "environment": {
     "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
-    "benchmarkIndex": 2522.5,
+    "benchmarkIndex": 2430.5,
     "throttlingMethod": "simulate",
     "cpuSlowdownMultiplier": 4,
     "screen": {
@@ -22,8 +22,8 @@
     "seo": 100
   },
   "metrics": {
-    "lcp": 2216.8379999999997,
+    "lcp": 2255.232,
     "cls": 0,
-    "tbt": 63
+    "tbt": 62
   }
 }
