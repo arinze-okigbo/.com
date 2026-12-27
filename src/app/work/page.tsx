@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { MinPage, MinSection } from "@/components/minimal/Page";
 import { GlassPhoto } from "@/components/glass/GlassPhoto";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -12,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const ROLES = [
-  ["2024 to now", "Splita", "Co-founder and CEO", "Commit-first group payments. Everyone commits to their share before anyone pays, and the merchant is paid once the group has committed. Splita is the authorization layer and never holds funds. Raising pre-seed.", "https://splita.co", "splita.co"],
+  ["2025 to now", "Splita", "Co-founder and CEO", "Commit-first group payments. Everyone commits to their share before anyone pays, and the merchant is paid once the group has committed. Splita is the authorization layer and never holds funds. Raising pre-seed.", "https://splita.co", "splita.co"],
   ["2026 to now", "Cyera", "GRC and Security Engineering Intern, Office of the CISO", "Agentic security and GRC engineering: vendor risk, identity, and control systems for AI agents, with human approval and audit trails.", "https://www.cyera.io", "cyera.io"],
   ["2028", "NYU", "Computer Science, Class of 2028", "Transferred from Trinity College. Coursework alongside building Splita and security engineering at Cyera.", "https://www.nyu.edu", "nyu.edu"],
   ["Previous role", "Queralt Inc.", "Cybersecurity Researcher and Software Development Intern", "Browser-native authentication: FIDO2, PKI, and Microsoft Entra ID. Government-level digital identity work in Senegal and Nigeria.", "https://www.queraltinc.com", "queraltinc.com"],
@@ -20,15 +19,20 @@ const ROLES = [
   ["2018", "Ventures Platform", "Intern", "Data security, server management, and operations in Nigeria.", null, null],
 ] as const;
 
-const LOGOS: Record<string, string> = {
-  TechBuzz: "/brand/techbuzz.jpeg",
-};
-
 /** One curated visual per experience. Existing assets only: nothing is stock,
  *  generated or invented, and each caption says exactly what the picture is. */
 const VISUALS: Record<
   string,
-  { src: string; alt: string; caption: string; kind: "logo" | "shot"; zoom?: number; position?: string }
+  {
+    src: string;
+    alt: string;
+    caption: string;
+    kind: "logo" | "shot";
+    zoom?: number;
+    position?: string;
+    /** "is-mark": small square source logo, rendered near native size. */
+    className?: string;
+  }
 > = {
   Splita: {
     src: "/experience/splita-linkedin.jpg",
@@ -54,6 +58,20 @@ const VISUALS: Record<
     caption: "Queralt Inc., previous role",
     kind: "logo",
   },
+  TechBuzz: {
+    src: "/logos/techbuzz.jpeg",
+    alt: "TechBuzz logo: the letters TB in black serif type",
+    caption: "TechBuzz, founded as a teenager",
+    kind: "logo",
+    className: "is-mark",
+  },
+  "Ventures Platform": {
+    src: "/logos/venturesplatform.jpeg",
+    alt: "Ventures Platform logo: a gold line mark on navy",
+    caption: "Ventures Platform, 2018 internship",
+    kind: "logo",
+    className: "is-mark",
+  },
 };
 
 export default function WorkPage() {
@@ -65,9 +83,6 @@ export default function WorkPage() {
             <li key={org}>
               <span className="min-year">{year}</span>
               <span>
-                {LOGOS[org] ? (
-                  <span className="company-logo"><Image src={LOGOS[org]} alt={`${org} logo`} width={96} height={48} /></span>
-                ) : null}
                 <strong>{org}</strong>
                 <em>{role}</em>
                 <p>{line}</p>

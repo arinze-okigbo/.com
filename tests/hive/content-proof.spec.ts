@@ -43,7 +43,7 @@ test("contact links retain the right public profiles and existing email", async 
 
 test("experience logos load beside their company names", async ({ page }) => {
   await page.goto("/work");
-  for (const company of ["Splita", "Cyera", "Queralt Inc.", "TechBuzz"]) {
+  for (const company of ["Splita", "Cyera", "Queralt Inc.", "TechBuzz", "Ventures Platform"]) {
     const entry = page.locator(".min-rows li").filter({ hasText: company }).first();
     const logo = entry.locator(".company-logo img, .glass-photo img").first();
     await logo.scrollIntoViewIfNeeded();
