@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { MinPage, MinSection } from "@/components/minimal/Page";
+import { GlassPhoto } from "@/components/glass/GlassPhoto";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -10,6 +11,25 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
   type: "profile",
 });
+
+/** Existing supplied logos only, in the order the story tells them. */
+const STORY_MARKS = [
+  {
+    src: "/logos/venturesplatform.jpeg",
+    alt: "Ventures Platform logo: a gold line mark on navy",
+    caption: "Ventures Platform, 2018",
+  },
+  {
+    src: "/logos/techbuzz.jpeg",
+    alt: "TechBuzz logo: the letters TB in black serif type",
+    caption: "TechBuzz, founder",
+  },
+  {
+    src: "/logos/trinity.jpeg",
+    alt: "Trinity College seal: a gold T between 18 and 23 on navy",
+    caption: "Trinity College, before NYU",
+  },
+] as const;
 
 export default function AboutPage() {
   return (
@@ -52,6 +72,13 @@ export default function AboutPage() {
           </p>
           <p>The throughline is systems people have to trust: identity, payments, and AI agents.</p>
         </div>
+        <ul className="min-marks" aria-label="Earlier chapters">
+          {STORY_MARKS.map((mark) => (
+            <li key={mark.src}>
+              <GlassPhoto {...mark} kind="logo" className="is-mark" sizes="96px" />
+            </li>
+          ))}
+        </ul>
         <p className="min-coords">Nigeria 9.08° N, 8.68° E → New York City 40.71° N, 74.01° W</p>
       </MinSection>
     </MinPage>

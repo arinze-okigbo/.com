@@ -685,6 +685,38 @@
 .glass-photo.is-logo.is-art .glass-photo-media img {
   padding: 0;
 }
+/* Small square source marks (100px originals): keep them near native size
+   instead of upscaling them soft across the whole card. */
+.glass-photo.is-mark .glass-photo-media img {
+  padding: max(12%, calc(31.25% - 44px)) max(12%, calc(50% - 44px));
+}
+/* About story: three quiet marks, one row at every width. */
+.min-marks {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.625rem, 2vw, 1rem);
+  max-width: 36rem;
+}
+.min-marks .glass-photo {
+  justify-self: stretch;
+  max-width: none;
+  border-radius: 20px;
+}
+.min-marks .glass-photo-media {
+  aspect-ratio: 1;
+  margin: 6px 6px 0;
+  border-radius: 14px;
+}
+.min-marks .glass-photo.is-mark .glass-photo-media img {
+  padding: max(16%, calc(50% - 40px));
+}
+.min-marks .glass-photo figcaption {
+  padding: 0.5rem 0.75rem 0.65rem;
+  font-size: 0.75rem;
+}
 /* Caption strip lives on the glass frame itself. */
 .glass-photo figcaption {
   padding: 0.6rem 1rem 0.75rem;

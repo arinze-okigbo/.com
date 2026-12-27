@@ -28,7 +28,7 @@ const PEOPLE = ["Arinze", "Dayo", "Will", "Guest"] as const;
 
 const WORK = [
   {
-    year: "2024 to now",
+    year: "2025 to now",
     name: "Splita",
     role: "Co-founder and CEO",
     line: "Commit-first group payments. Everyone commits to their share before anyone pays, and the merchant is paid once the group has committed. Splita is the authorization layer and never holds funds.",
